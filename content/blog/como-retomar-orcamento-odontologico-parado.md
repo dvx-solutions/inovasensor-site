@@ -22,7 +22,7 @@ fontes:
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456393/"
   - titulo: "Tomaz Gestão e Marketing. Indicadores Tomaz de desempenho em odontologia: Brasil, edição 2020 (dados de 2019)"
     url: "https://www.tomazmkt.com.br/_files/ugd/ec8e61_0d6b82cbad00480eb32fc3d09e33c74d.pdf?index=true"
-  - titulo: "Spear Education. From No to Yes: A Study on Increasing Case Acceptance. Whitepaper, sem data no documento"
+  - titulo: "Spear Education. From No to Yes: A Study on Increasing Case Acceptance. Whitepaper, 2016 (código 0916 no rodapé; o documento não traz data completa)"
     url: "https://content.speareducation.com/hubfs/docs/ADA-v3_ad-Waiting_Rm.pdf?t=1494967441044"
   - titulo: "Brasil. Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais)"
     url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
@@ -40,9 +40,9 @@ O paciente ouviu o plano, disse "vou pensar" e foi embora. Se ninguém registra 
 
 Pode ser uma objeção que ainda não foi respondida, e não uma recusa.
 
-Um estudo sobre prótese dentária na Índia, com 200 pacientes, registrou que 82% não aceitaram o plano proposto pelo dentista: recusaram ou escolheram outra opção. Entre os que recusaram, 23,2% citaram o gasto alto como principal motivo (Shrirao et al., 2016). Ou seja, a maior parte dos que recusaram não apontou o gasto como motivo principal. Um estudo de 2024 com 345 adultos atendidos por ortodontistas nos EUA encontrou 78% de aceitação do plano mais recomendado, e a aceitação caiu nos tratamentos mais invasivos (Greenlee et al., 2024).
+Um estudo sobre prótese dentária na Índia, com 200 pacientes, registrou que 82% não aceitaram o plano proposto pelo dentista: recusaram ou escolheram outra opção. Entre os que recusaram, 23,2% citaram o gasto alto como principal motivo (Shrirao et al., 2016). Ou seja, a maior parte dos que recusaram não apontou o gasto como motivo principal. Um estudo de 2024 com 345 adultos nos EUA encontrou 78% de aceitação do plano mais recomendado. Todos tinham mordida aberta anterior e estavam em tratamento ortodôntico ativo. A aceitação caiu nos tratamentos mais invasivos (Greenlee et al., 2024). Esse dado vale para esse recorte de pacientes, não para qualquer orçamento.
 
-Um documento de uma empresa de educação para dentistas, nos EUA, sem data no arquivo, relata que 35% e 28% dos adultos ouvidos não avançaram com o tratamento recomendado. Entre eles, o custo foi o motivo principal para 51,5% no primeiro levantamento e 36% no segundo. É material de fornecedor, com método resumido: use como pista para a equipe, não como média (Spear Education, sem data).
+Um documento de uma empresa de educação para dentistas, nos EUA, sem data completa no arquivo, relata que 35% e 28% dos adultos ouvidos não avançaram com o tratamento recomendado. Entre eles, o custo foi o motivo principal para 51,5% no primeiro levantamento e 36% no segundo. O código 0916 no rodapé indica, provavelmente, setembro de 2016. É material de fornecedor, com método resumido: use como pista para a equipe, não como média (Spear Education, 2016).
 
 Cada resposta pede um dono diferente:
 
