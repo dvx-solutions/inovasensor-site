@@ -18,7 +18,7 @@ faq:
 fontes:
   - titulo: "Ganeshan S, et al. An Electronic Health Record-Based Automated Self-Rescheduling Tool to Improve Patient Access: Retrospective Cohort Study. Journal of Medical Internet Research, 2024"
     url: "https://www.jmir.org/2024/1/e52071"
-  - titulo: "Chung S, et al. Patient-Centric Scheduling With the Implementation of Health Information Technology to Improve the Patient Experience and Access to Care. Journal of Medical Internet Research, 2020"
+  - titulo: "Chung S, et al. Patient-Centric Scheduling With the Implementation of Health Information Technology to Improve the Patient Experience and Access to Care: Retrospective Case-Control Analysis. Journal of Medical Internet Research, 2020"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7315363/"
   - titulo: "Elsharydah A, Wu J, Li FC. Decreasing waiting time for new patients at a community pain clinic. 2022"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9037408/"
