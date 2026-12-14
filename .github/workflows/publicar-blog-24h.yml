@@ -32,7 +32,7 @@ jobs:
             | select(.title | startswith("blog:"))
             | select(.isDraft | not) | select(.isCrossRepository | not)
             | select((.createdAt | fromdateiso8601) < $limite)
-            | select(all(.files[]; .path | test("^content/blog/[a-z0-9-]+\.md$")))
+            | select(all(.files[]; .path | test("^content/blog/[a-z0-9-]+[.]md$")))
             | select(.reviewDecision != "CHANGES_REQUESTED")
             | select(all(.comments[]; .body | test("Tema repetido|Precisa do Gustavo|Não publiquei") | not))
             | .number' prs.json > publicar.txt
