@@ -4,13 +4,20 @@ name: Publicar artigo do blog
 # (ou o Gustavo) comenta "Pronto para publicar" no PR, este workflow confere que o PR só traz
 # artigos válidos em content/blog/, faz o merge e dispara o deploy de produção.
 # O repositório é público: só vale comentário de quem é da organização ou colaborador.
+# Também roda pelo publicar-blog-24h.yml (workflow_dispatch com o número do PR), quando o Revisor
+# não aparece em 24 horas.
 on:
   issue_comment:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Número do PR do artigo
+        required: true
 
 # Uma fila por PR: com um grupo só, o GitHub cancela quem está esperando quando chega o terceiro.
 concurrency:
-  group: publicar-blog-${{ github.event.issue.number }}
+  group: publicar-blog-${{ github.event.issue.number || inputs.pr }}
   cancel-in-progress: false
 
 permissions:
@@ -21,13 +28,14 @@ permissions:
 jobs:
   publicar:
     if: >-
+      github.event_name == 'workflow_dispatch' || (
       github.event.issue.pull_request &&
       contains(github.event.comment.body, 'Pronto para publicar') &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      PR: ${{ github.event.issue.number }}
+      PR: ${{ github.event.issue.number || inputs.pr }}
     steps:
       - name: Conferir o PR
         id: pr
