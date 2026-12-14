@@ -8,8 +8,9 @@ on:
   issue_comment:
     types: [created]
 
+# Uma fila por PR: com um grupo só, o GitHub cancela quem está esperando quando chega o terceiro.
 concurrency:
-  group: publicar-blog
+  group: publicar-blog-${{ github.event.issue.number }}
   cancel-in-progress: false
 
 permissions:
