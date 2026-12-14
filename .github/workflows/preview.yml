@@ -129,5 +129,11 @@ jobs:
           URL: ${{ steps.deploy.outputs.url }}
         run: |
           corpo="Preview deste PR: https://$ALIAS (deploy: $URL, commit ${GITHUB_SHA::7}). Não é produção."
-          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --edit-last --body "$corpo" \
-            || gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body "$corpo"
+          # Edita só o comentário de preview (não o último do robô): senão apaga o aviso do publicar-blog.
+          id=$(gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("Preview deste PR"))) | .id' | head -n1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -f body="$corpo" >/dev/null
+          else
+            gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body "$corpo"
+          fi
