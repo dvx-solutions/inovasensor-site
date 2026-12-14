@@ -1,0 +1,43 @@
+name: Publicar artigo sem revisão em 24h
+
+# Rede de segurança: se o Revisor do 360-agents não aprovar nem barrar um artigo em 24 horas,
+# o artigo vai ao ar sozinho (a publicação ainda valida arquivo e cabeçalho).
+# Não publica se houver pedido de mudança, ou comentário com "Tema repetido" ou "Precisa do Gustavo".
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: write
+
+jobs:
+  procurar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publicar os artigos parados há 24 horas
+        shell: bash
+        run: |
+          set -euo pipefail
+          limite=$(date -u -d '24 hours ago' +%s)
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 50 \
+            --json number,title,createdAt,isDraft,isCrossRepository,files,reviewDecision,comments \
+            > prs.json
+          jq -r --argjson limite "$limite" '
+            .[]
+            | select(.title | startswith("blog:"))
+            | select(.isDraft | not) | select(.isCrossRepository | not)
+            | select((.createdAt | fromdateiso8601) < $limite)
+            | select(all(.files[]; .path | test("^content/blog/[a-z0-9-]+\.md$")))
+            | select(.reviewDecision != "CHANGES_REQUESTED")
+            | select(all(.comments[]; .body | test("Tema repetido|Precisa do Gustavo|Não publiquei") | not))
+            | .number' prs.json > publicar.txt
+          if [ ! -s publicar.txt ]; then echo "Nenhum artigo parado."; exit 0; fi
+          while read -r pr; do
+            echo "Publicando o PR #$pr (24 horas sem revisão)."
+            gh workflow run publicar-blog.yml --repo "$GITHUB_REPOSITORY" --ref main -f pr="$pr"
+          done < publicar.txt
