@@ -60,7 +60,7 @@ Os estudos abaixo medem sistemas de reagendamento automático em hospitais e cl�
 |---|---|---|
 | Chung et al., 2020 | Sistema de saúde, 177.311 ofertas de horário enviadas por e-mail ou SMS | 8,3% aceitaram. Entre as consultas com oferta aceita, a falta foi de 2,1%, contra 3,4% em consultas com as mesmas características sem oferta |
 | Ganeshan et al., 2024 | Centro médico acadêmico, 60.660 ofertas para 21.978 horários | 11% aceitaram. 8,9% das ofertas viraram consulta realizada. Pacientes foram atendidos em mediana 14 dias antes |
-| Elsharydah et al., 2022 | Clínica de dor, um médico, 3 meses | Faltas caíram 16%. A fila de espera caiu de 183 para 87 pacientes (queda de 47%) |
+| Elsharydah et al., 2022 | Clínica de dor. Mudança na agenda de um dos médicos por 3 meses; fila medida na clínica toda | Faltas caíram 16%. A fila caiu de 183 para 87 pacientes |
 
 Dois pontos desses estudos valem para a recepção. Primeiro, a maior parte das ofertas não é aceita: a lista precisa ser grande o bastante para que um cancelamento encontre alguém disponível. Segundo, a rotina pesa. No estudo de 2022, a equipe revisava a agenda três a quatro dias antes e preenchia os cancelamentos com a fila. Sem uma regra escrita de quem liga, em que hora e com que texto, o cancelamento fica para quem lembrar primeiro.
 
@@ -69,7 +69,7 @@ Dois pontos desses estudos valem para a recepção. Primeiro, a maior parte das 
 1. **Peça o consentimento e registre.** Na recepção, pergunte se o paciente aceita ser avisado de horários que surgirem, e anote a data da resposta no cadastro. Sem registro, a clínica não consegue provar o aceite.
 2. **Cadastre o mínimo.** Nome, telefone, tipo de consulta (sem diagnóstico e sem nome de procedimento) e as faixas de dia e horário que o paciente aceita.
 3. **Defina o gatilho.** Todo cancelamento ou falta com até 48 horas de antecedência entra na fila. Cancelamento com mais antecedência volta para a agenda normal.
-4. **Escolha a ordem e escreva para ela.** Regra simples: quem está há mais tempo na lista, depois quem está na faixa de horário do vago. A regra fica escrita e a equipe segue a mesma.
+4. **Escolha a ordem e escreva para ela.** Regra simples: quem está há mais tempo na lista, depois quem está na faixa de horário do vago. Antes de oferecer, confirme se o procedimento, com o preparo, cabe na vaga: um horário de 30 minutos não serve para uma sessão de 90. A regra fica escrita e a equipe segue a mesma.
 5. **Use uma mensagem curta e sem pressão.** Exemplo, a ser aprovado pela clínica:
 
 > Olá, [nome]. Abriu um horário hoje às [hora] na [clínica]. Você quer esse horário? Responda SIM ou NÃO até [hora]. Se não der para você, sem problema: seguimos com a lista.
