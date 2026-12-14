@@ -54,7 +54,7 @@ O número que importa é o da sua clínica. Conte os horários que ficaram vazio
 
 ## O que a pesquisa mostra sobre preencher horário vago?
 
-Os estudos abaixo medem sistemas de reagendamento automático em hospitais e clínicas dos Estados Unidos. Nenhum foi feito em clínica odontológica ou de estética no Brasil, e eles não prometem o mesmo resultado para a sua operação. Use como referência de ordem de grandeza.
+Os dois primeiros estudos medem sistemas de reagendamento automático em sistemas de saúde. O de 2022 é um projeto de melhoria de agenda em uma clínica de dor nos Estados Unidos, com lembrete por ligação e revisão manual. Nenhum foi feito em clínica odontológica ou de estética no Brasil, e eles não prometem o mesmo resultado para a sua operação. Use como referência de ordem de grandeza.
 
 | Estudo | Contexto | Resultado |
 |---|---|---|
@@ -69,7 +69,7 @@ Dois pontos desses estudos valem para a recepção. Primeiro, a maior parte das 
 1. **Peça o consentimento e registre.** Na recepção, pergunte se o paciente aceita ser avisado de horários que surgirem, e anote a data da resposta no cadastro. Sem registro, a clínica não consegue provar o aceite.
 2. **Cadastre o mínimo.** Nome, telefone, tipo de consulta (sem diagnóstico e sem nome de procedimento) e as faixas de dia e horário que o paciente aceita.
 3. **Defina o gatilho.** Todo cancelamento ou falta com até 48 horas de antecedência entra na fila. Cancelamento com mais antecedência volta para a agenda normal.
-4. **Escolha a ordem e escreva para ela.** Regra simples: quem está há mais tempo na lista, depois quem está na faixa de horário do vago. Antes de oferecer, confirme se o procedimento, com o preparo, cabe na vaga: um horário de 30 minutos não serve para uma sessão de 90. A regra fica escrita e a equipe segue a mesma.
+4. **Escolha a ordem e escreva para ela.** Regra simples: quem está há mais tempo na lista, depois quem está na faixa de horário do vago. Antes de oferecer, confirme se o procedimento, com o preparo, cabe na vaga: um horário curto não serve para uma sessão longa. A regra fica escrita e a equipe segue a mesma.
 5. **Use uma mensagem curta e sem pressão.** Exemplo, a ser aprovado pela clínica:
 
 > Olá, [nome]. Abriu um horário hoje às [hora] na [clínica]. Você quer esse horário? Responda SIM ou NÃO até [hora]. Se não der para você, sem problema: seguimos com a lista.
