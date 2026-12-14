@@ -1,0 +1,4 @@
+---
+titulo: curto
+---
+corpo
