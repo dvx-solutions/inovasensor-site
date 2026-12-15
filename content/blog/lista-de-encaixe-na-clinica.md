@@ -3,7 +3,7 @@ titulo: "Lista de encaixe na clínica: como preencher a cadeira vazia"
 descricao: "Lista de encaixe na clínica: como montar, quem liga e como medir. Mensagem modelo e a conta do horário vago que volta à agenda."
 categoria: agenda-e-faltas
 publicado: 2026-12-13
-atualizado: 2026-12-13
+atualizado: 2026-12-15
 palavraChave: "lista de encaixe na clínica"
 resposta: "Lista de encaixe é a fila de pacientes que aceitam ser chamados quando alguém cancela em cima da hora. Para montá-la, a clínica pede consentimento, separa quem pode vir em até 48 horas e define quem liga e em que ordem. Quem decide o encaixe é a equipe."
 faq:
@@ -67,9 +67,9 @@ Dois pontos desses estudos valem para a recepção. Primeiro, a maior parte das 
 ## Como montar a lista de encaixe em 5 passos?
 
 1. **Peça o consentimento e registre.** Na recepção, pergunte se o paciente aceita ser avisado de horários que surgirem, e anote a data da resposta no cadastro. Sem registro, a clínica não consegue provar o aceite.
-2. **Cadastre o mínimo.** Nome, telefone, tipo de consulta (sem diagnóstico e sem nome de procedimento) e as faixas de dia e horário que o paciente aceita.
+2. **Cadastre o mínimo.** Nome, telefone e as faixas de dia e horário que o paciente aceita. O cadastro não guarda tipo de consulta, diagnóstico nem nome de procedimento.
 3. **Defina o gatilho.** Todo cancelamento ou falta com até 48 horas de antecedência entra na fila. Cancelamento com mais antecedência volta para a agenda normal.
-4. **Escolha a ordem e escreva para ela.** Regra simples: quem está há mais tempo na lista, depois quem está na faixa de horário do vago. Antes de oferecer, confirme se o procedimento, com o preparo, cabe na vaga: um horário curto não serve para uma sessão longa. A regra fica escrita e a equipe segue a mesma.
+4. **Escolha a ordem e escreva para ela.** Regra simples: quem está há mais tempo na lista, depois quem está na faixa de horário do vago. Antes de oferecer, a equipe confere na agenda se a vaga cabe o procedimento com o preparo: um horário curto não serve para uma sessão longa. A duração fica na agenda, não no cadastro da lista. A regra fica escrita e a equipe segue a mesma.
 5. **Use uma mensagem curta e sem pressão.** Exemplo, a ser aprovado pela clínica:
 
 > Olá, [nome]. Abriu um horário hoje às [hora] na [clínica]. Você quer esse horário? Responda SIM ou NÃO até [hora]. Se não der para você, sem problema: seguimos com a lista.
@@ -92,7 +92,7 @@ Quando a recepção tem duas ou mais pessoas, defina um dono do encaixe por turn
 
 ## Onde a IA entra no encaixe?
 
-A InovaSensor coloca IA na operação de clínicas: mapeia a rotina, aplica IA na agenda, no WhatsApp e no orçamento, e capacita a equipe. No encaixe, a IA faz três coisas: detecta o cancelamento, oferece o horário a quem está na lista na ordem definida e registra a resposta. Ela responde o que a diretriz da clínica liberar e passa para a equipe o que a diretriz mandar passar, como casos novos ou dúvidas sobre o tratamento.
+A InovaSensor coloca IA na operação de clínicas: mapeia a rotina, aplica IA na agenda, no WhatsApp e no orçamento, e capacita a equipe. No encaixe, a IA faz três coisas: detecta o cancelamento, oferece o horário a quem está na lista, na ordem definida, usando só nome, telefone e a faixa de dia e horário que o paciente aceitou, e registra a resposta. Ela responde o que a diretriz da clínica liberar e passa para a equipe o que a diretriz mandar passar, como casos novos ou dúvidas sobre o tratamento.
 
 Ela não decide quem entra na lista, não promete comparecimento e não fala de preço de procedimento. Essas decisões ficam com a clínica.
 
@@ -100,7 +100,7 @@ Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 ho
 
 ## Quais cuidados com dados de paciente a lista exige?
 
-A lista junta nome, telefone e tipo de consulta. Pela LGPD, dado referente à saúde é dado pessoal sensível (art. 5º, II). Por isso:
+A lista junta nome, telefone e faixas de dia e horário, sem tipo de consulta. Ainda assim ela fica ligada a uma clínica de saúde, e a LGPD trata dado referente à saúde como dado pessoal sensível (art. 5º, II). Por isso:
 
 - Não coloque diagnóstico, procedimento ou resultado de exame no cadastro da lista.
 - Não use lista comprada nem envie mensagem para pacientes que não pediram esse aviso.
