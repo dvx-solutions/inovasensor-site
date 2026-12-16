@@ -18,8 +18,8 @@ faq:
 fontes:
   - titulo: "Conselho Federal de Medicina. Resolução CFM nº 2.336/2023, sobre publicidade e propaganda médicas. Publicada em 13/09/2023"
     url: "https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2023/2336%5F2023.pdf"
-  - titulo: "Philipp-Dormston WG, De Boulle K, Gronovich Y et al. The Patient Journey in Facial Aesthetics: Findings from a European Consensus Meeting. Clinical, Cosmetic and Investigational Dermatology, 2024"
-    url: "https://www.dovepress.com/the-patient-journey-in-facial-aesthetics-findings-from-a-european-cons-peer-reviewed-fulltext-article-CCID"
+  - titulo: "Philipp-Dormston WG, De Boulle K, Gronovich Y et al. The Patient Journey in Facial Aesthetics: Findings from a European Consensus Meeting. Clinical, Cosmetic and Investigational Dermatology, 2024;17:329-337"
+    url: "https://doi.org/10.2147/CCID.S446891"
 ---
 
 **Em resumo**
@@ -32,7 +32,7 @@ fontes:
 
 Cada paciente sai da clínica com uma reavaliação em aberto, e cada procedimento tem a sua. Se a data fica só no prontuário, a recepção não tem como chamar a paciente na hora certa. Se fica só na memória da paciente, ela esquece.
 
-Um painel de nove especialistas em estética facial descreveu, em 2024, o percurso da paciente em toxina botulínica: triagem, avaliação, tratamento, pós-tratamento e acompanhamento. O painel recomenda agendar o acompanhamento para pacientes novas e para quem relata baixa satisfação (Philipp-Dormston et al., 2024). Ou seja: o retorno é uma etapa do atendimento e precisa de horário, não é um lembrete solto.
+Um painel de nove especialistas em estética facial descreveu, em 2024, o percurso da paciente em toxina botulínica: triagem, avaliação, tratamento, pós-tratamento e acompanhamento. O painel recomenda agendar o acompanhamento para pacientes novas e para quem relata baixa satisfação (Philipp-Dormston et al., 2024).
 
 ## Como registrar a data de retorno?
 
@@ -55,7 +55,7 @@ Sem o campo de data de reavaliação, a lista da semana não existe. Sem o canal
 3. Confirme o horário na frente dela e envie a confirmação por escrito, no canal que ela autorizou.
 4. Se ela não quer marcar agora, registre "sem horário" e a data-alvo. Esse registro entra na lista da semana.
 
-Retorno marcado na saída não depende de ninguém lembrar. Retorno que depende de mensagem depois do atendimento costuma virar falta, ou nem chegar a ser agendado.
+Retorno marcado na saída não depende de ninguém lembrar. Retorno que depende de mensagem depois do atendimento depende de a paciente lembrar e responder. A clínica pode medir a diferença na própria lista, como mostra a seção de medição no fim do texto.
 
 Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
 
@@ -67,7 +67,7 @@ Uma vez por semana, quem cuida da recepção abre a lista de pacientes com reava
 |---|---|
 | Horário já marcado | Sai da lista. A confirmação segue a diretriz da clínica |
 | Data chegando, sem horário | Recebe a primeira mensagem, com dois horários |
-| Sem resposta à primeira | Recebe uma segunda mensagem na mesma semana. Depois disso, a equipe decide |
+| Sem resposta à primeira | A equipe decide se envia uma segunda mensagem. Sem essa decisão, a IA não envia |
 | Pediu para não ser contatada | Sai da lista, e a equipe registra o pedido |
 | Pergunta sobre resultado ou efeito | Passa para a equipe. A IA não responde |
 
@@ -77,7 +77,7 @@ Primeira mensagem, quando a data de reavaliação está chegando:
 
 > "Oi, [nome]. Aqui é a recepção da [clínica]. Está chegando a data da sua reavaliação com a equipe. Quer terça às 10h ou quinta às 16h?"
 
-Segunda mensagem, sem resposta:
+Segunda mensagem, sem resposta, só se a equipe decidir enviar:
 
 > "Oi, [nome]. Só para confirmar: prefere um dos horários de terça ou quinta? Se nenhum servir, me diga um dia que funciona para você."
 
@@ -91,7 +91,7 @@ A equipe continua com a decisão clínica e com a lista. A IA cuida do contato r
 
 ## O que a regra do CFM proíbe nessa mensagem?
 
-Para clínicas com médicos, a Resolução CFM nº 2.336/2023 veda, no art. 11, XII, "garantir, prometer ou insinuar bons resultados do tratamento". Uma mensagem de retorno que diz "para manter o resultado" ou "o efeito vai durar" entra nessa vedação. O convite é para avaliar. O prazo e o tratamento são decisão do profissional.
+Para clínicas com médicos, a Resolução CFM nº 2.336/2023 veda, no art. 11, XII, "garantir, prometer ou insinuar bons resultados do tratamento". Uma mensagem de retorno que diz "para manter o resultado" ou "o efeito vai durar" pode ser lida como insinuação de bom resultado. O convite é para avaliar. O prazo e o tratamento são decisão do profissional.
 
 Este texto cita só a norma do CFM. Se a clínica tem dentista, confira as regras do seu conselho antes de usar os modelos.
 
