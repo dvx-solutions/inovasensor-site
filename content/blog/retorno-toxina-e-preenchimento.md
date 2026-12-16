@@ -14,7 +14,7 @@ faq:
   - p: "A IA pode enviar a mensagem de retorno?"
     r: "Pode, dentro da diretriz que a clínica aprovar: envia nome, data e dois horários da agenda. Dúvida sobre resultado, efeito ou preço passa para a equipe, e a IA não promete resultado."
   - p: "Posso citar o nome do procedimento na mensagem?"
-    r: "Evite. Uma mensagem de WhatsApp com o procedimento pode revelar dado de saúde, que a LGPD trata como sensível. Use nome, data e horário. Antes de usar qualquer modelo, confirme a base para o contato com o responsável da clínica."
+    r: "Evite. Mensagem de WhatsApp com o procedimento pode revelar dado de saúde, que a LGPD trata como sensível. Use nome, data e horário, e confirme a base de contato com o responsável da clínica antes de usar qualquer modelo."
 fontes:
   - titulo: "Conselho Federal de Medicina. Resolução CFM nº 2.336/2023, sobre publicidade e propaganda médicas. Publicada em 13/09/2023"
     url: "https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2023/2336%5F2023.pdf"
