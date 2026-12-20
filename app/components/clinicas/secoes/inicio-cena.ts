@@ -14,13 +14,14 @@ const P = {
   check: 'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
 };
 
+// Textos provisórios (aguardam a copy do Dan): cada cartão é um passo da operação da agenda.
 export const TIPOS = [
-  {rotulo: 'WhatsApp', sub: 'esperando resposta', legenda: 'WhatsApp · resposta sobre horários pronta para a Júlia revisar e enviar', icone: P.whatsapp},
-  {rotulo: 'Agenda', sub: 'amanhã sem confirmar', legenda: 'Agenda · lembretes de amanhã prontos para a recepção aprovar', icone: P.agenda},
-  {rotulo: 'Orçamento', sub: 'sem retorno', legenda: 'Orçamento · texto claro montado a partir das anotações do doutor', icone: P.orcamento},
-  {rotulo: 'Pacientes sumidos', sub: 'há 6 ou 12 meses', legenda: 'Pacientes sumidos · lista de quem não vem há 6 ou 12 meses, com mensagem pronta', icone: P.volta},
-  {rotulo: 'Pós-consulta', sub: 'cuidados para enviar', legenda: 'Pós-consulta · cuidados e lembrete do retorno prontos para enviar', icone: P.estrela},
-  {rotulo: 'Resumo da semana', sub: 'planilha parada', legenda: 'Resumo da semana · consultas, faltas e orçamentos num resumo simples', icone: P.numeros},
+  {rotulo: 'Confirmação', sub: 'amanhã sem confirmar', legenda: 'Confirmação · a operação confirma as consultas pelo WhatsApp', icone: P.whatsapp},
+  {rotulo: 'Cancelamento', sub: 'paciente negou', legenda: 'Cancelamento · o paciente nega ou cancela e o horário fica livre', icone: P.agenda},
+  {rotulo: 'Vaga do dia', sub: 'horário livre', legenda: 'Vaga do dia · oferecida no mesmo dia para quem aceita reagendamento', icone: P.volta},
+  {rotulo: 'Reagendamento', sub: 'aguardando resposta', legenda: 'Reagendamento · quem aceitou fica com o horário', icone: P.estrela},
+  {rotulo: 'Central', sub: 'recepção acompanha', legenda: 'Central · a recepção acompanha tudo num lugar só', icone: P.numeros},
+  {rotulo: 'Exceção', sub: 'caso fora da regra', legenda: 'Exceção · a recepção entra quando o caso pede uma pessoa', icone: P.orcamento},
 ];
 
 export interface OpcoesCena {
@@ -95,9 +96,9 @@ function texturaCartao(t: typeof TIPOS[number], pronto: boolean, aniso: number) 
   while (g.measureText(t.rotulo).width > W - 96 && tam > 40) { tam -= 2; g.font = `700 ${tam}px ${FD}`; }
   g.fillStyle = '#fbeff4'; g.fillText(t.rotulo, 48, 240);
   if (pronto) {
-    // selo verde: aprovado pela recepção
+    // selo verde: resolvido, acompanhado pela Central
     g.font = `600 34px ${FT}`;
-    const txt = 'Aprovado pela recepção';
+    const txt = 'Resolvido na Central';
     const sw = Math.min(W - 80, g.measureText(txt).width + 100);
     rr(g, 40, 280, sw, 80, 40);
     g.fillStyle = 'rgba(47,211,138,.18)'; g.fill();
@@ -152,7 +153,7 @@ function texturaCompacta(t: typeof TIPOS[number], pronto: boolean, aniso: number
     g.beginPath(); g.arc(100, 292, 40, 0, Math.PI * 2); g.fillStyle = '#2fd38a'; g.fill();
     g.save(); g.translate(100 - 24, 292 - 24); g.scale(48 / 256, 48 / 256); g.fillStyle = '#0d2a1d'; g.fill(new Path2D(P.check)); g.restore();
     g.fillStyle = '#d6fbe9'; g.font = `600 56px ${FT}`;
-    g.fillText('Aprovado pela', 166, 258); g.fillText('recepção', 166, 326);
+    g.fillText('Resolvido', 166, 258); g.fillText('na Central', 166, 326);
   } else {
     g.font = `400 50px ${FM}`; g.fillStyle = '#f0d4e2';
     let ts = 50; while (g.measureText(t.sub).width > W - 80 && ts > 34) { ts -= 2; g.font = `400 ${ts}px ${FM}`; }

@@ -72,7 +72,7 @@ function Acao({children, nota}: {children: React.ReactNode; nota: string}) {
   </div>;
 }
 
-/* 1. Agenda ------------------------------------------------------------ */
+/* 1. Agenda (textos provisórios, aguardam a copy do Dan) ---------------- */
 const CONSULTAS = [
   {h: '08:00', n: 'Ana', p: 'Limpeza'},
   {h: '09:30', n: 'Marcos', p: 'Avaliação'},
@@ -100,25 +100,25 @@ export function DemoAgenda(p: DemoProps) {
       .fromTo(q('.ex-acao'), {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.4, clearProps: 'transform'}, '+=0.15');
   });
   return <div className="ex-demo ex-agenda" ref={d.ref}>
-    <p className="ex-sub">Amanhã · 5 consultas · lembrete da véspera</p>
+    <p className="ex-sub">Amanhã · 5 consultas · confirmação pelo WhatsApp</p>
     <ul className="ex-lista">
       {CONSULTAS.map((c) => <li key={c.h} className={`ex-linha${c.livre ? ' is-livre' : ''}`}>
         <span className="ex-hora">{c.h}</span>
         <span className="ex-quem"><b>{c.n}</b><small>{c.p}</small></span>
         <span className="ex-status">
-          <span className="ex-st ex-st--prep" aria-hidden="true">preparando</span>
+          <span className="ex-st ex-st--prep" aria-hidden="true">confirmando</span>
           {c.livre
-            ? <span className="ex-st ex-st--fim ex-st--livre">desmarcou</span>
-            : <span className="ex-st ex-st--fim ex-st--ok"><Icon name="check" size={13} />lembrete pronto</span>}
+            ? <span className="ex-st ex-st--fim ex-st--livre">cancelou</span>
+            : <span className="ex-st ex-st--fim ex-st--ok"><Icon name="check" size={13} />confirmou</span>}
         </span>
       </li>)}
     </ul>
     <div className="ex-encaixe">
       <span className="ex-encaixe__ic"><Icon name="volta" size={18} /></span>
-      <p><b>Vaga das 11:00 foi para a lista de encaixe</b><span>Lia, Davi e Nina já têm mensagem pronta.</span></p>
+      <p><b>Vaga das 11:00 oferecida no mesmo dia</b><span>Para quem aceita reagendar. Davi aceitou e ficou com o horário.</span></p>
     </div>
-    <Acao nota="A IA preparou. Quem envia é a recepção.">
-      <Enviar rotulo="Enviar 4 lembretes" feito="Enviados pela Júlia" enviado={d.enviado} toque={d.toque} onClick={d.enviar} />
+    <Acao nota="A recepção acompanha pela Central e entra nas exceções.">
+      <Enviar rotulo="Ver na Central" feito="Acompanhado pela Júlia" enviado={d.enviado} toque={d.toque} onClick={d.enviar} />
     </Acao>
   </div>;
 }
@@ -168,7 +168,7 @@ export function DemoSumidos(p: DemoProps) {
       <p>{msg.split(' ').map((w, i) => <span key={i} className="ex-pal">{w} </span>)}</p>
     </div>
     <Acao nota="A recepção lê, ajusta se quiser e envia.">
-      <Enviar rotulo={`Revisar e enviar (${lista.length})`} feito="Enviadas pela Júlia" enviado={d.enviado} toque={d.toque} onClick={d.enviar} />
+      <Enviar rotulo={`Enviar (${lista.length})`} feito="Enviadas pela Júlia" enviado={d.enviado} toque={d.toque} onClick={d.enviar} />
     </Acao>
   </div>;
 }
@@ -207,7 +207,7 @@ export function DemoOrcamentos(p: DemoProps) {
       <p><b>Helena não respondeu há 3 dias</b><span>Acompanhamento pronto para enviar.</span></p>
     </div>
     <Acao nota="O doutor anota. A recepção confere e envia.">
-      <Enviar rotulo="Revisar e enviar" feito="Enviado pela Júlia" enviado={d.enviado} toque={d.toque} onClick={d.enviar} />
+      <Enviar rotulo="Enviar" feito="Enviado pela Júlia" enviado={d.enviado} toque={d.toque} onClick={d.enviar} />
     </Acao>
   </div>;
 }
@@ -288,7 +288,7 @@ export function DemoRespostas(p: DemoProps) {
       {CHIPS.map((c) => <button key={c.id} type="button" aria-pressed={sel.includes(c.id)} onClick={() => alternar(c.id)}>{c.r}</button>)}
     </div>
     <div className="ex-compor" aria-live="polite">
-      <span className="ex-compor__tag">IA preparou · você revisa</span>
+      <span className="ex-compor__tag">Resposta montada</span>
       <p key={msg}>{msg || 'Escolha uma ou mais respostas prontas.'}</p>
     </div>
     <Acao nota="Um clique da recepcionista. Nada sai sozinho.">

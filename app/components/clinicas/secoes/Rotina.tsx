@@ -35,11 +35,11 @@ type Tarefa = {
 // Um dia fictício. Cada coisa que cai na mesa tem um destino quando a IA está por trás.
 const TAREFAS: Tarefa[] = [
   {hora: '08:06', ico: 'telefone', col: 'ela', i: 0, caos: ['Telefone tocando', 'Marcos quer remarcar'], ordem: ['Falar com o paciente', 'Com tempo para ouvir o Marcos.'], d: [1, 5, -7], m: [0, 1, -6], t: [10, -14]},
-  {hora: '08:15', ico: 'conversa', col: 'ia', i: 0, caos: ['WhatsApp sem resposta', 'Ana: tem horário amanhã?'], ordem: ['Rascunhos de resposta', 'Preço, convênio, endereço, preparo.'], d: [63, 2, 6], m: [40, 6, 5], t: [-8, 16]},
+  {hora: '08:15', ico: 'conversa', col: 'ia', i: 0, caos: ['WhatsApp sem resposta', 'Ana: tem horário amanhã?'], ordem: ['Respostas do básico', 'Preço, convênio, endereço, preparo.'], d: [63, 2, 6], m: [40, 6, 5], t: [-8, 16]},
   {hora: '09:20', ico: 'pessoa', col: 'ela', i: 1, caos: ['Paciente no balcão', 'Clara chegou adiantada'], ordem: ['Acolher no balcão', 'Olho no olho com quem chega.'], d: [6, 31, 4], m: [3, 17, 4], t: [6, 18]},
   {hora: '10:05', ico: 'orcamento', col: 'ia', i: 1, caos: ['Orçamento para montar', 'Anotação do doutor na mesa'], ordem: ['Orçamento pronto', 'A partir da anotação do doutor.'], d: [60, 26, -5], m: [39, 25, -5], t: [12, -10]},
-  {hora: '11:30', ico: 'alerta', col: 'ia', i: 2, caos: ['Paciente que faltou', 'Pedro não veio. Cadeira vazia.'], ordem: ['Lista de confirmação', 'Véspera e dia, vaga vai ao encaixe.'], d: [31, 15, -3], m: [16, 36, -3], t: [-12, -8]},
-  {hora: '13:10', ico: 'relogio', col: 'ela', i: 2, caos: ['Encaixe pedido', 'Rita pode vir às 15h?'], ordem: ['Decidir encaixes', 'A IA mostra a vaga. Ela escolhe.'], d: [61, 51, 8], m: [40, 46, 7], t: [8, 14]},
+  {hora: '11:30', ico: 'alerta', col: 'ia', i: 2, caos: ['Paciente que faltou', 'Pedro não veio. Cadeira vazia.'], ordem: ['Confirmação pelo WhatsApp', 'Cancelou: a vaga é oferecida no mesmo dia.'], d: [31, 15, -3], m: [16, 36, -3], t: [-12, -8]},
+  {hora: '13:10', ico: 'relogio', col: 'ela', i: 2, caos: ['Encaixe pedido', 'Rita pode vir às 15h?'], ordem: ['Entrar nas exceções', 'Acompanha tudo pela Central.'], d: [61, 51, 8], m: [40, 46, 7], t: [8, 14]},
   {hora: '14:45', ico: 'agenda', col: 'ia', i: 3, caos: ['Retorno para marcar', 'Bia saiu sem agendar'], ordem: ['Lembretes do pós-consulta', 'Cuidados, retorno e avaliação.'], d: [0, 58, -4], m: [0, 55, -4], t: [-6, -16]},
   {hora: '16:05', ico: 'volta', col: 'ia', i: 4, caos: ['Pacientes sumidos', 'Ninguém teve tempo de olhar'], ordem: ['Lista de sumidos', 'Quem não vem há 6 ou 12 meses.'], d: [35, 45, 5], m: [28, 64, 5], t: [14, 10]},
   {hora: '17:20', ico: 'cuidado', col: 'ela', i: 3, caos: ['Situação delicada', 'Lúcia quer falar da cobrança'], ordem: ['Resolver o que é delicado', 'Conversa difícil é com gente.'], d: [12, 79, -8], m: [2, 76, -7], t: [-10, 12]},
@@ -226,13 +226,13 @@ export default function Rotina() {
             <span className="rt-chave__lado rt-chave__lado--sem" aria-hidden="true">Sem IA</span>
             <span className="rt-chave__lado rt-chave__lado--com" aria-hidden="true"><Ic n="brilho" size={18} />Com IA por trás</span>
           </button>
-          <p className="rt-dica" aria-hidden="true">{ia ? 'Ela no comando. A IA deixou pronto.' : <>
+          <p className="rt-dica" aria-hidden="true">{ia ? 'Ela no comando. A IA cuida do repetitivo.' : <>
             <span className="rt-dica__m">Toque e ligue a IA por trás</span>
             <span className="rt-dica__d">Ligue a IA por trás</span>
             <span className="rt-dica__f">Agora ligue a IA por trás</span>
           </>}</p>
           <p className="cl-sr" aria-live="polite">{ia
-            ? 'Com IA por trás. Continua com ela: falar com o paciente, acolher no balcão, decidir encaixes, resolver o que é delicado. A IA prepara: rascunhos de resposta, lista de confirmação, orçamento pronto a partir da anotação do doutor, lembretes do pós-consulta, lista de sumidos, resumo da semana. Ela revisa e envia.'
+            ? 'Com IA por trás. Continua com ela: falar com o paciente, acolher no balcão, entrar nas exceções, resolver o que é delicado. A IA cuida de: respostas do básico, confirmação pelo WhatsApp, orçamento pronto a partir da anotação do doutor, lembretes do pós-consulta, lista de sumidos, resumo da semana. A recepção acompanha pela Central e entra nas exceções.'
             : 'Sem IA. Tudo cai em cima dela.'}</p>
         </div>
       </div>
@@ -243,7 +243,7 @@ export default function Rotina() {
           <div className="rt-fundo rt-fundo--ela" />
           <div className="rt-fundo rt-fundo--ia"><span className="rt-fundo__luz" /></div>
           <div className="rt-cab rt-cab--ela"><strong>Continua com ela</strong><span>Júlia, na recepção</span></div>
-          <div className="rt-cab rt-cab--ia"><span className="rt-nucleo"><Ic n="brilho" size={18} /></span><strong>A IA prepara</strong><span>Ela revisa e envia</span></div>
+          <div className="rt-cab rt-cab--ia"><span className="rt-nucleo"><Ic n="brilho" size={18} /></span><strong>A IA cuida</strong><span>Ela acompanha pela Central</span></div>
 
           <figure className="rt-foto">
             <img src="/clinicas-assets/recepcao-560.webp" srcSet="/clinicas-assets/recepcao-560.webp 560w, /clinicas-assets/recepcao-896.webp 896w"
@@ -285,7 +285,7 @@ export default function Rotina() {
     <ul className="cl-sr">
       <li>Sem IA, tudo cai em cima da recepcionista: {TAREFAS.map(t => `${t.hora} ${t.caos[0].toLowerCase()} (${t.caos[1]})`).join('; ')}.</li>
       <li>Com IA por trás, continua com ela: {ELA.map(t => t.ordem[0].toLowerCase()).join(', ')}.</li>
-      <li>A IA prepara, e ela revisa e envia: {IA.map(t => t.ordem[0].toLowerCase()).join(', ')}.</li>
+      <li>A IA cuida, e ela acompanha pela Central: {IA.map(t => t.ordem[0].toLowerCase()).join(', ')}.</li>
     </ul>
 
     <div className="rt-fecho cl-wrap">

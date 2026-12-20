@@ -58,19 +58,19 @@ function VisAplicar() {
 function VisCapacitar() {
   return <div className="s-como__vis s-como__vis--cap" aria-hidden="true">
     <div className="s-como__vis-topo"><span>Na rotina do time</span><span>treino</span></div>
-    <div className="s-como__bolha"><b>A IA preparou</b>Lembrete do retorno, pronto para enviar.</div>
+    <div className="s-como__bolha"><b>Exceção na Central</b>Paciente cancelou e pediu para falar com alguém.</div>
     <div className="s-como__acoes">
-      <span className="s-como__b2">Revisar</span>
-      <span className="s-como__b1">Aprovar</span>
+      <span className="s-como__b2">Ver conversa</span>
+      <span className="s-como__b1">Assumir</span>
     </div>
-    <div className="s-como__ok"><Icon name="check" size={14} /> Aprovado pela recepção</div>
+    <div className="s-como__ok"><Icon name="check" size={14} /> Recepção assumiu a exceção</div>
   </div>;
 }
 
 const PASSOS = [
   {n: '01', titulo: 'Mapear a operação', texto: 'A gente acompanha a rotina da recepção e lista onde o tempo some: o que se repete todo dia, o que trava, o que sempre fica para depois.', lado: 'e', Vis: VisMapa},
   {n: '02', titulo: 'Implantar a central e a IA', texto: 'A gente implanta a Central de Atendimento da Devex: o WhatsApp da clínica num número só, com várias pessoas atendendo, funil de pacientes e painel de primeira resposta. A IA responde o básico com as informações da clínica e passa para a equipe o que precisa de gente. Começamos pela agenda: confirmação, encaixe e retorno.', lado: 'd', Vis: VisAplicar},
-  {n: '03', titulo: 'Capacitar o time na rotina', texto: 'A gente treina o time para usar no dia a dia, dentro da rotina da clínica. A IA prepara; a pessoa revisa e aprova.', lado: 'e', Vis: VisCapacitar},
+  {n: '03', titulo: 'Capacitar o time na rotina', texto: 'A gente treina o time para usar no dia a dia, dentro da rotina da clínica. A recepção acompanha pela Central e entra nas exceções.', lado: 'e', Vis: VisCapacitar},
 ] as const;
 
 const NAO = [

@@ -24,7 +24,7 @@ function Ic({nome, size = 22}: {nome: string; size?: number}) {
 type Item = {id: string; aba: string; icone: string; tela: string; frase: string; Demo: (p: DemoProps) => React.JSX.Element};
 const ITENS: Item[] = [
   {id: 'agenda', aba: 'Agenda', icone: 'agenda', tela: 'Agenda de amanhã', Demo: DemoAgenda,
-    frase: 'A gente monta no WhatsApp da clínica a confirmação da véspera. Desmarcou: a vaga vai para a lista de encaixe e a recepção chama quem está esperando. Quem sumiu recebe o convite de retorno.'},
+    frase: 'A operação confirma as consultas pelo WhatsApp e, quando o paciente nega ou cancela, oferece aquela vaga no mesmo dia para quem aceita reagendamento. A recepção acompanha pela Central e entra nas exceções.'},
   {id: 'orcamentos', aba: 'Orçamento parado', icone: 'orcamento', tela: 'Orçamentos', Demo: DemoOrcamentos,
     frase: 'A anotação do doutor vira um orçamento claro. E quem não respondeu entra no acompanhamento, com a mensagem pronta para a equipe enviar.'},
   {id: 'numeros', aba: 'Números da semana', icone: 'numeros', tela: 'Números da semana', Demo: DemoNumeros,
@@ -232,7 +232,7 @@ export default function Exemplos() {
         <div className="ex-esq">
           <header className="ex-cabeca">
             <h2 id="exemplos-titulo" className="cl-h2">Primeiro a agenda. <em>Depois o resto.</em></h2>
-            <p className="cl-lead">{modo3d ? 'Gire o anel ou escolha um exemplo.' : 'Escolha um exemplo.'} Cada um mostra o que a IA deixa pronto e o que continua na mão da sua equipe.</p>
+            <p className="cl-lead">{modo3d ? 'Gire o anel ou escolha um exemplo.' : 'Escolha um exemplo.'} Cada um mostra o que a operação faz e o que continua na mão da sua equipe.</p>
           </header>
           <div className={`ex-palco${modo3d ? ' is-3d' : ''}`} ref={palcoRef}>
             <div className="ex-3d" aria-hidden="true" />

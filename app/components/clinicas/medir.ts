@@ -23,15 +23,33 @@ export function medir(evento: (typeof EVENTOS)[keyof typeof EVENTOS], dados: Rec
   fbq(padrao ? 'track' : 'trackCustom', evento, dados, ...(opcoes ? [opcoes] : []));
 }
 
-export type Calculo = {consultas_dia: number; faltas_pct: number; ticket: number; dias: number; perda_mes: number; resumo: string};
+export type Calculo = {consultas_dia: number; faltas_pct: number; ticket: number; dias: number; buracos_mes: number; perda_mes: number; resumo: string};
 
 export const reais = (v: number) => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL', maximumFractionDigits: 0});
 
+// Buraco = horário que estava marcado e ficou vazio (falta ou cancelamento que ninguém preencheu).
+// Horário que nunca foi marcado não conta. Agenda vazia do mês = buracos/mês × valor médio da consulta.
 export function calcular(consultas_dia: number, faltas_pct: number, ticket: number, dias: number): Calculo {
-  const perda_mes = Math.round(consultas_dia * (faltas_pct / 100) * ticket * dias);
-  const resumo = `Calculadora do site: ${consultas_dia} consultas/dia × ${faltas_pct}% de faltas × ${reais(ticket)} de ticket × ${dias} dias = ${reais(perda_mes)} por mês`;
-  return {consultas_dia, faltas_pct, ticket, dias, perda_mes, resumo};
+  const buracos = consultas_dia * (faltas_pct / 100) * dias;
+  const buracos_mes = Math.round(buracos);
+  const perda_mes = Math.round(buracos * ticket);
+  const resumo = `Calculadora do site: ${consultas_dia} consultas marcadas/dia × ${faltas_pct}% de horários vazios × ${dias} dias = ${buracos_mes} horários vazios/mês × ${reais(ticket)} = ${reais(perda_mes)} por mês`;
+  return {consultas_dia, faltas_pct, ticket, dias, buracos_mes, perda_mes, resumo};
 }
+
+// Leitura da conta, sem preço e sem limiar na tela. A régua é interna: os números nunca aparecem na página.
+export type Faixa = 'acima' | 'limite' | 'abaixo';
+export function faixa(perda_mes: number): Faixa {
+  if (perda_mes >= 12_300) return 'acima';
+  if (perda_mes >= 5_550) return 'limite';
+  return 'abaixo';
+}
+// Texto provisório: aguarda a copy do Dan.
+export const LEITURA: Record<Faixa, string> = {
+  acima: 'Com esses números, a sua agenda vazia já justifica o Diagnóstico de 1 hora.',
+  limite: 'A conta pode fechar. O Gustavo olha os seus números e te responde.',
+  abaixo: 'Hoje a agenda vazia ainda não justifica a operação completa.',
+};
 
 // A calculadora grava aqui e o formulário lê. Fica na sessão porque o navegador do Instagram recarrega a página.
 const CHAVE = 'cl-calculo';
@@ -42,10 +60,16 @@ const ouvintes = new Set<() => void>();
 function ler() {
   if (!lido && typeof window !== 'undefined') {
     lido = true;
-    try { atual = JSON.parse(sessionStorage.getItem(CHAVE) || 'null'); } catch { atual = null; }
+    try {
+      const c = JSON.parse(sessionStorage.getItem(CHAVE) || 'null');
+      // Conta guardada antes de buracos_mes existir: refaz com os mesmos números.
+      atual = c && typeof c.consultas_dia === 'number' ? calcular(c.consultas_dia, c.faltas_pct, c.ticket, c.dias) : null;
+    } catch { atual = null; }
   }
   return atual;
 }
+
+export const calculoGuardado = () => ler();
 
 export function guardarCalculo(c: Calculo) {
   atual = c;
