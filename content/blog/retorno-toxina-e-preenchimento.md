@@ -57,7 +57,7 @@ Sem o campo de data de reavaliação, a lista da semana não existe. Sem o canal
 
 Retorno marcado na saída não depende de ninguém lembrar. Retorno que depende de mensagem depois do atendimento depende de a paciente lembrar e responder. A clínica pode medir a diferença na própria lista, como mostra a seção de medição no fim do texto.
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).
 
 ## Como cuidar da lista semanal?
 
@@ -107,6 +107,6 @@ Exemplo, com números inventados só para mostrar a conta. Não são dados de cl
 
 Compare pelo menos três meses. Se a taxa cai só nos horários de uma profissional, o problema está na marcação, não na paciente.
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).
 
 Para a conta das faltas, use a [calculadora de faltas](https://www.inovasensor.com.br/#faltas). Se a lista de retorno vai junto com a confirmação, leia também [confirmação de consulta no WhatsApp](/blog/confirmacao-de-consulta-no-whatsapp) e [quanto custa uma falta na clínica](/blog/quanto-custa-uma-falta-na-clinica).

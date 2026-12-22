@@ -4,7 +4,7 @@ import {PERGUNTAS} from '../components/clinicas/secoes/perguntas-dados';
 
 const SITE = 'https://www.inovasensor.com.br';
 const titulo = 'IA na operação de clínicas: menos faltas | InovaSensor';
-const descricao = 'Cada falta é uma cadeira vazia. Confirmação, encaixe e retorno no WhatsApp da clínica, com IA. Calcule a perda e marque o Diagnóstico de 1 hora.';
+const descricao = 'Paciente cancelou: quem preenche o horário hoje? Confirmação pelo WhatsApp e vaga oferecida no mesmo dia. Faça a conta da agenda vazia da sua clínica.';
 
 // Quem é a InovaSensor para o Google e para as IAs. Sem endereço (não há atendimento presencial),
 // sem preço e sem avaliações: só o que está confirmado. O FAQ repete o texto visível da seção Perguntas.
@@ -43,7 +43,7 @@ export const Route = createFileRoute('/')({
       {name: 'description', content: descricao},
       {name: 'theme-color', content: '#14070f'},
       {property: 'og:title', content: titulo},
-      {property: 'og:description', content: 'Cada falta é uma cadeira vazia. Veja quanto isso custa e como encher a agenda.'},
+      {property: 'og:description', content: 'Paciente cancelou às 9h. Quem preenche esse horário ainda hoje? Faça a conta da sua agenda vazia.'},
       {property: 'og:type', content: 'website'},
       {property: 'og:locale', content: 'pt_BR'},
       {property: 'og:url', content: `${SITE}/`},

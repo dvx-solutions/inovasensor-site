@@ -185,7 +185,7 @@ export default function Avaliacao() {
       <p className="cl-form__ok-rotulo">Falta só 1 passo</p>
       <h3 ref={titulo} tabIndex={-1}>{contato.nome.trim().split(' ')[0]}, você está a 1 passo de mudar a realidade da sua clínica.</h3>
       {calculo && calculo.perda_mes > 0 && <p className="cl-form__ok-perda">As faltas custam <b>{reais(calculo.perda_mes)} por mês</b> para a {contato.clinica.trim()}.</p>}
-      <p className="cl-form__ok-texto">Toque no botão e envie a mensagem que já está escrita para o Gustavo, com a sua prioridade{calculo && calculo.perda_mes > 0 ? ' e a sua conta' : ''}. O diagnóstico só é marcado depois que ela chega.</p>
+      <p className="cl-form__ok-texto">Toque no botão e envie a mensagem que já está escrita para o Gustavo, com a sua prioridade{calculo && calculo.perda_mes > 0 ? ' e a sua conta' : ''}. A Lia, nossa inteligência artificial, te liga de segunda a sexta, das 9h às 18h, para confirmar a conta. Se fechar, o Gustavo confirma o horário do diagnóstico.</p>
       <a className="cl-btn cl-form__whats" href={mensagemWhatsApp(resp, contato, calculo)} target="_blank" rel="noopener"
         data-cta="whatsapp" onClick={() => medir(EVENTOS.whatsapp, {}, {eventID: `${id.current}-wa`})}>
         <Icon name="conversa" size={20} />Mandar mensagem no WhatsApp
@@ -209,7 +209,7 @@ export default function Avaliacao() {
       <div className="cl-form__cab">
         <p className="cl-form__passo">Passo {passo + 1} de {TOTAL}</p>
         <h3 ref={titulo} tabIndex={-1}>{etapa ? etapa.titulo : 'Para onde a gente responde'}</h3>
-        <p className="cl-form__apoio">{etapa ? etapa.apoio : 'Depois de enviar, você manda a mensagem pronta para o Gustavo no WhatsApp e ele marca o diagnóstico.'}</p>
+        <p className="cl-form__apoio">{etapa ? etapa.apoio : 'A Lia, nossa inteligência artificial, liga para confirmar a conta. O Gustavo confirma o horário do diagnóstico pelo WhatsApp.'}</p>
         {calculo && calculo.perda_mes > 0 && <p className="cl-form__conta"><Icon name="agenda" size={16} />
           <span>Sua conta de faltas vai junto: <b>{reais(calculo.perda_mes)} por mês</b></span></p>}
         {!etapa && !(calculo && calculo.perda_mes > 0) && <p className="cl-form__conta"><Icon name="agenda" size={16} />
@@ -253,7 +253,7 @@ export default function Avaliacao() {
       <div className="cl-aceite-bloco">
         <label className={`cl-aceite${mostrarErros && !aceite ? ' cl-campo--erro' : ''}`}>
           <input type="checkbox" checked={aceite} onChange={e => setAceite(e.target.checked)} />
-          <span>Concordo que a InovaSensor use estes dados para falar comigo sobre o diagnóstico, como explica a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span>
+          <span>Concordo que a InovaSensor use estes dados para falar comigo sobre o diagnóstico, por WhatsApp e por ligação, inclusive com assistente de inteligência artificial, como explica a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span>
         </label>
         {mostrarErros && !aceite && <p className="cl-erro" role="alert">Marque a concordância para enviar.</p>}
       </div>

@@ -6,8 +6,8 @@ import {EVENTOS, medir} from '../medir';
 import './avaliacao.css';
 
 const depois: {icone: IconName; tag: string; texto: string}[] = [
-  {icone: 'conversa', tag: 'No WhatsApp', texto: 'Você manda a mensagem pronta para o Gustavo e ele marca um horário com você.'},
-  {icone: 'agenda', tag: 'No diagnóstico', texto: 'Olhamos como a agenda e o WhatsApp funcionam hoje e mostramos onde estão as faltas e os buracos.'},
+  {icone: 'conversa', tag: 'A conferência', texto: 'Você manda a mensagem pronta no WhatsApp. A Lia, nossa inteligência artificial, te liga de segunda a sexta, das 9h às 18h, para confirmar a conta.'},
+  {icone: 'agenda', tag: 'No diagnóstico', texto: 'Se a conta fechar, o Gustavo confirma o horário com você. É 1 hora, por vídeo, com os seus números na mesa.'},
   {icone: 'orcamento', tag: 'A proposta', texto: 'Se fizer sentido, você recebe a proposta mensal para o tamanho da sua clínica.'},
 ];
 

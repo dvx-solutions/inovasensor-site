@@ -1,5 +1,4 @@
 import {Fragment, useEffect, useRef, type CSSProperties} from 'react';
-import {CTA} from '../cta';
 import {Icon, type IconName} from '../icons';
 import {gsap, reduzido, celular, temWebGL, aoVisivel} from '../motion';
 import './inicio.css';
@@ -10,8 +9,8 @@ const WHATS = 'M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1
 const Svg = ({d, size = 16}: {d: string; size?: number}) =>
   <svg width={size} height={size} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d={d} /></svg>;
 
-const LINHA1 = 'Cada falta é uma cadeira vazia.';
-const LINHA2 = 'E cadeira vazia custa todo dia.';
+const LINHA1 = 'Paciente cancelou às 9h.';
+const LINHA2 = 'Quem preenche esse horário ainda hoje?';
 
 // Cada palavra numa máscara; a subida é CSS (roda no primeiro paint, sem esperar a hidratação).
 function Palavras({texto, de}: {texto: string; de: number}) {
@@ -128,16 +127,16 @@ export default function Inicio() {
 
     <div className="cl-wrap ini-grade">
       <div className="ini-texto">
-        <p className="cl-kicker ini-kicker">Para clínicas com faltas e buracos na agenda</p>
+        <p className="cl-kicker ini-kicker">Para clínicas com agenda que vaza toda semana</p>
         <h1 id="inicio-titulo" className="ini-h1">
           <span className="ini-l1"><Palavras texto={LINHA1} de={0} /></span>{' '}
           <span className="ini-l2"><Palavras texto={LINHA2} de={LINHA1.split(' ').length} /></span>
         </h1>
-        <p className="cl-lead ini-lead">A gente monta no WhatsApp da sua clínica a confirmação da véspera, o encaixe quando alguém desmarca e o retorno de quem sumiu. A IA cuida do repetitivo, sua equipe mantém o comando e a recepção para de correr atrás da agenda.</p>
+        <p className="cl-lead ini-lead">Sua recepção confirma a consulta. O problema é o horário que abre quando o paciente cancela e morre vazio. A InovaSensor confirma pelo WhatsApp e oferece a vaga no mesmo dia para quem aceita reagendar. Sua recepção acompanha pela Central e entra nas exceções.</p>
         <div className="ini-acao">
-          <a className="cl-btn ini-cta" href="#avaliacao" data-cta="avaliacao" data-cta-pos="hero">{CTA}<Icon name="seta" size={20} /></a>
-          <p className="ini-garantia"><span className="ini-garantia__ic" aria-hidden="true"><Icon name="check" size={14} /></span>Odontologia estética e dermatologia. Diagnóstico de 1 hora, por vídeo, com o Gustavo.</p>
-          <a className="ini-calc" href="#faltas">Calcule quanto as faltas custam para você<Icon name="seta" size={16} /></a>
+          <a className="cl-btn ini-cta" href="#faltas" data-cta="calculadora" data-cta-pos="hero">Fazer a conta da minha agenda<Icon name="seta" size={20} /></a>
+          <p className="ini-garantia"><span className="ini-garantia__ic" aria-hidden="true"><Icon name="check" size={14} /></span>Só marcamos o Diagnóstico de 1 hora se a conta fechar.</p>
+          <a className="ini-calc" href="#avaliacao" data-cta="avaliacao" data-cta-pos="hero-link">Já sei os meus números: ir para o formulário<Icon name="seta" size={16} /></a>
         </div>
       </div>
 

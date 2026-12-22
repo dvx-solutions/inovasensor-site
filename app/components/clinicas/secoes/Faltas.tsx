@@ -112,7 +112,7 @@ export default function Faltas({whatsapp}: {whatsapp?: DestinoWhatsApp} = {}) {
             <p className="s-faltas__dia">{reais(porDia)} por dia de atendimento</p>
             <p className="s-faltas__leitura" data-faixa={faixa(conta.perda_mes)}>{LEITURA[faixa(conta.perda_mes)]}</p>
           </> : <p className="s-faltas__vazio">Preencha os quatro números da sua clínica para ver a conta.</p>}
-          {whatsapp ? <>
+          {conta && faixa(conta.perda_mes) === 'abaixo' ? <p className="s-faltas__nota">Se os seus números mudarem, é só refazer a conta.</p> : whatsapp ? <>
             <a className="cl-btn s-faltas__cta" href={whatsapp.link(conta)} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-pos="calculadora"
               onClick={() => medir(EVENTOS.whatsapp, conta ? {value: conta.perda_mes, currency: 'BRL'} : {})}>
               {whatsapp.rotulo}<Icon name="seta" size={18} />

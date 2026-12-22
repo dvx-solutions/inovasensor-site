@@ -34,7 +34,7 @@ export default function Moldura({children}: {children: ReactNode}) {
 export function ChamadaDiagnostico({pos}: {pos: string}) {
   return <aside className="blog-cta" aria-label="Diagnóstico de 1 hora">
     <p className="blog-cta__titulo">Quer a conta da sua clínica com a agenda aberta?</p>
-    <p className="blog-cta__texto">No Diagnóstico de 1 hora, gratuito, olhamos a agenda, o WhatsApp e os orçamentos da sua clínica e mostramos onde estão as faltas e o dinheiro parado.</p>
+    <p className="blog-cta__texto">No Diagnóstico de 1 hora, olhamos a agenda, o WhatsApp e os orçamentos da sua clínica e mostramos onde estão as faltas e o dinheiro parado.</p>
     <a className="cl-btn" href="/#avaliacao" data-cta="avaliacao" data-cta-pos={pos}>{CTA}</a>
   </aside>;
 }

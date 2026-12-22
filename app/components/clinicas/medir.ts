@@ -44,11 +44,10 @@ export function faixa(perda_mes: number): Faixa {
   if (perda_mes >= 5_550) return 'limite';
   return 'abaixo';
 }
-// Texto provisório: aguarda a copy do Dan.
 export const LEITURA: Record<Faixa, string> = {
-  acima: 'Com esses números, a sua agenda vazia já justifica o Diagnóstico de 1 hora.',
+  acima: 'A conta fecha. Vale abrir a sua agenda no Diagnóstico de 1 hora.',
   limite: 'A conta pode fechar. O Gustavo olha os seus números e te responde.',
-  abaixo: 'Hoje a agenda vazia ainda não justifica a operação completa.',
+  abaixo: 'Com esses números, a conta não fecha. Hoje não faz sentido contratar a operação, e a gente prefere te dizer isso agora.',
 };
 
 // A calculadora grava aqui e o formulário lê. Fica na sessão porque o navegador do Instagram recarrega a página.

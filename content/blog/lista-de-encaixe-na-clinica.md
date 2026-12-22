@@ -96,7 +96,7 @@ A InovaSensor coloca IA na operação de clínicas: mapeia a rotina, aplica IA n
 
 Ela não decide quem entra na lista, não promete comparecimento e não fala de preço de procedimento. Essas decisões ficam com a clínica.
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).
 
 ## Quais cuidados com dados de paciente a lista exige?
 
@@ -119,4 +119,4 @@ Meça por três meses. Um mês bom ou ruim engana.
 
 Se o problema é a falta sem aviso, a lista ajuda a reocupar o horário, mas não impede a falta. Para isso, veja a confirmação na véspera, que é o próximo passo da rotina.
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).
