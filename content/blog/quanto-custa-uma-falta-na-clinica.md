@@ -79,12 +79,12 @@ Faça a conta com pelo menos três meses. Um mês ruim engana, e o padrão apare
 
 Depois de três meses, olhe onde as faltas se concentram: dia da semana, horário e tipo de consulta. Uma consulta longa perde mais por falta, porque ocupa mais tempo da agenda. Se a falta se concentra num dia, a confirmação na véspera desse dia é o primeiro teste. Compare a taxa antes e depois de cada mudança, para saber se ela funcionou ou se foi só o mês.
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).
 
 ## Onde a IA entra na taxa de faltas?
 
 A IA da InovaSensor atua em três pontos da agenda. Ela envia a confirmação pelo WhatsApp na véspera e no dia da consulta, com o texto que a clínica aprovou. Quando alguém cancela, ela oferece o horário a quem está na lista de encaixe. Quem decide o encaixe é a equipe, e o que não está na diretriz da clínica também passa para ela. A IA não promete que o paciente vai comparecer, e a mensagem não cita procedimento, diagnóstico nem resultado de exame.
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).
 
 Para fazer a conta com os seus números, use a [calculadora de faltas](https://www.inovasensor.com.br/#faltas). Ela leva o ticket e a taxa até a perda mensal.

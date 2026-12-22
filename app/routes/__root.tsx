@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { HeadContent, Outlet, Scripts, createRootRoute, useRouterState } from "@tanstack/react-router";
 import "../styles/app.css";
+import { capturarOrigem } from "../components/clinicas/origem";
 
 // Pixel da Meta "Inova Clínicas Site": mede os anúncios e alimenta o remarketing de quem visitou.
 // O envio do formulário dispara o evento Lead (Avaliacao.tsx).
@@ -37,6 +38,9 @@ export const Route = createRootRoute({
 function RootLayout() {
   const pathname = useRouterState({ select: (s: {location: {pathname: string}}) => s.location.pathname });
   const lang = pathname.startsWith("/en") ? "en" : "pt-BR";
+
+  // UTM, fbclid, gclid e referrer da primeira página da visita ficam na sessão até o envio do formulário.
+  useEffect(() => { capturarOrigem(); }, []);
 
   // O script já conta a primeira página; as trocas de rota do app contam aqui.
   const primeira = useRef(true);

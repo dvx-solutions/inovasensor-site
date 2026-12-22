@@ -13,7 +13,7 @@ function llms() {
     '',
     '> IA na operação de clínicas de odontologia estética e dermatologia no Brasil: confirmação de consultas, encaixe quando alguém desmarca, retorno de pacientes e retomada de orçamentos no WhatsApp da clínica. A equipe da clínica continua no comando.',
     '',
-    'A InovaSensor não fabrica sensores nem equipamentos de medição e não é uma clínica. Fundador: Gustavo Henrique. Atendimento online, para todo o Brasil. A entrada é o Diagnóstico de 1 hora, gratuito; não há teste grátis.',
+    'A InovaSensor não fabrica sensores nem equipamentos de medição e não é uma clínica. Fundador: Gustavo Henrique. Atendimento online, para todo o Brasil. A entrada é o Diagnóstico de 1 hora, por vídeo; não há teste grátis.',
     '',
     '## Páginas principais',
     `- [Início](${SITE}/): o que a InovaSensor faz, calculadora de faltas e Diagnóstico de 1 hora`,

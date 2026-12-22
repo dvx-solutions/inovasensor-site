@@ -102,7 +102,7 @@ A IA da InovaSensor envia os modelos que a clínica aprovou, na véspera e no di
 
 A IA não promete que o paciente vai comparecer. A mensagem fala de horário e local, e a decisão sobre a agenda continua com a recepção.
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).
 
 ## Como medir se a confirmação funcionou?
 
@@ -110,4 +110,4 @@ Use a mesma conta do artigo sobre [custo da falta](/blog/quanto-custa-uma-falta-
 
 Para fazer a conta com os seus números, use a [calculadora de faltas](https://www.inovasensor.com.br/#faltas).
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).

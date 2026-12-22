@@ -3,14 +3,15 @@ import {Icon} from './icons';
 import {envioSchema, ordemPerguntas, perguntas, type Pergunta} from './model';
 import {CTA} from './cta';
 import {EVENTOS, medir, reais, useCalculo, type Calculo} from './medir';
+import {origemDoEnvio} from './origem';
 
 type Respostas = Record<Pergunta, string>;
 type Contato = {nome: string; whatsapp: string; cidade: string; clinica: string};
 type Estado = 'preenchendo' | 'enviando' | 'enviado' | 'erro';
 
 const passos: {titulo: string; apoio: string; campos: Pergunta[]}[] = [
-  {titulo: 'Sua clínica', apoio: 'Com isso o diagnóstico já chega focado na rotina da sua recepção.', campos: ['tipo_clinica', 'papel', 'profissionais', 'consultas_dia', 'recepcao']},
-  {titulo: 'Sua prioridade', apoio: 'Começamos pelo que mais pesa. Você não paga nada para descobrir.', campos: ['dor', 'quando']},
+  {titulo: 'Sua clínica', apoio: 'Com isso o diagnóstico já chega focado na rotina da sua recepção.', campos: ['tipo_clinica', 'papel', 'profissionais', 'atendimentos_mes', 'buracos_semana', 'ticket']},
+  {titulo: 'Sua prioridade', apoio: 'Começamos pelo que mais pesa.', campos: ['dor', 'quando']},
 ];
 const TOTAL = passos.length + 1;
 const vazio = Object.fromEntries(ordemPerguntas.map(k => [k, ''])) as Respostas;
@@ -37,7 +38,7 @@ function mensagemWhatsApp(resp: Respostas, contato: Contato, calculo: Calculo | 
   const partes = [`Oi, Gustavo! Sou ${nome}, ${papel ? `${papel} ` : ''}da ${contato.clinica.trim()}, em ${contato.cidade.trim()}.`,
     'Pedi o Diagnóstico de 1 hora no site.'];
   if (dor) partes.push(`O que mais pesa hoje: ${dor}.`);
-  if (calculo && calculo.perda_mes > 0) partes.push(`Pela calculadora, as faltas custam ${reais(calculo.perda_mes)} por mês para a clínica.`);
+  if (calculo && calculo.perda_mes > 0) partes.push(`Pela calculadora, são ${calculo.buracos_mes} horários vazios e ${reais(calculo.perda_mes)} por mês de agenda vazia.`);
   partes.push('Quando podemos conversar?');
   return `https://wa.me/${WHATSAPP_GUSTAVO}?text=${encodeURIComponent(partes.join(' '))}`;
 }
@@ -49,17 +50,16 @@ const erroContato: Record<keyof Contato, string> = {
   clinica: 'Escreva o nome da clínica.',
 };
 
-function lerOrigem() {
-  const origem: Record<string, string> = {};
-  const p = new URLSearchParams(location.search);
-  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid']) {
-    const v = p.get(k);
-    if (v) origem[k] = v.slice(0, 160);
-  }
-  if (document.referrer) {
-    try { origem.referrer = new URL(document.referrer).host.slice(0, 160); } catch { /* ignora */ }
-  }
-  return origem;
+// Quem usou a calculadora não responde de novo: as três perguntas de números já chegam marcadas
+// (e podem ser trocadas). buracos/semana = buracos/mês ÷ 4,33; atendimentos/mês = consultas/dia × dias.
+const DA_CONTA = ['buracos_semana', 'ticket', 'atendimentos_mes'] as const;
+const faixaDe = (v: number, limites: [number, string][], acima: string) => limites.find(([max]) => v <= max)?.[1] ?? acima;
+function respostasDaConta(c: Calculo): Pick<Respostas, (typeof DA_CONTA)[number]> {
+  return {
+    buracos_semana: faixaDe(Math.round(c.buracos_mes / 4.33), [[2, 'b0_2'], [5, 'b3_5'], [10, 'b6_10'], [20, 'b11_20']], 'b20'),
+    ticket: faixaDe(c.ticket, [[100, 't100'], [200, 't100_200'], [400, 't200_400'], [800, 't400_800']], 't800'),
+    atendimentos_mes: faixaDe(c.consultas_dia * c.dias, [[100, 'a100'], [300, 'a100_300'], [600, 'a300_600'], [1200, 'a600_1200']], 'a1200'),
+  };
 }
 
 export default function Avaliacao() {
@@ -71,7 +71,8 @@ export default function Avaliacao() {
   const [estado, setEstado] = useState<Estado>('preenchendo');
   const [mensagem, setMensagem] = useState('');
   const id = useRef('');
-  const origem = useRef<Record<string, string>>({});
+  // Respostas de números que a pessoa trocou à mão: a conta da calculadora não passa por cima delas.
+  const trocadas = useRef(new Set<Pergunta>());
   const titulo = useRef<HTMLHeadingElement>(null);
   const armadilha = useRef<HTMLInputElement>(null);
   const primeiraVez = useRef(true);
@@ -88,12 +89,14 @@ export default function Avaliacao() {
   // o navegador do Instagram costuma recarregar a página quando a pessoa volta do WhatsApp.
   useEffect(() => {
     id.current = crypto.randomUUID();
-    origem.current = lerOrigem();
     try {
       const r = JSON.parse(sessionStorage.getItem(RASCUNHO) || 'null');
       if (r && typeof r.id === 'string') {
         id.current = r.id;
-        const salvo = {...vazio, ...r.resp} as Respostas;
+        // Só as perguntas de agora: rascunho antigo pode trazer chaves que saíram (recepcao, consultas_dia).
+        const salvo = {...vazio} as Respostas;
+        for (const k of ordemPerguntas) if (typeof r.resp?.[k] === 'string') salvo[k] = r.resp[k];
+        if (Array.isArray(r.trocadas)) for (const k of r.trocadas) if (ordemPerguntas.includes(k)) trocadas.current.add(k);
         setResp(salvo);
         // Rascunho de antes de uma pergunta nova: volta para o passo que ficou incompleto.
         const incompleto = passos.findIndex(p => p.campos.some(c => !salvo[c]));
@@ -107,9 +110,19 @@ export default function Avaliacao() {
     if (!montado) return;
     try {
       if (estado === 'enviado') sessionStorage.removeItem(RASCUNHO);
-      else sessionStorage.setItem(RASCUNHO, JSON.stringify({id: id.current, passo, resp}));
+      else sessionStorage.setItem(RASCUNHO, JSON.stringify({id: id.current, passo, resp, trocadas: [...trocadas.current]}));
     } catch { /* armazenamento bloqueado */ }
   }, [montado, passo, resp, estado]);
+  // A conta da calculadora preenche (ou atualiza) as três perguntas de números.
+  useEffect(() => {
+    if (!montado || !calculo) return;
+    const da = respostasDaConta(calculo);
+    setResp(r => {
+      const nova = {...r};
+      for (const k of DA_CONTA) if (!trocadas.current.has(k)) nova[k] = da[k];
+      return nova;
+    });
+  }, [montado, calculo?.resumo]);
   useEffect(() => {
     if (primeiraVez.current) { primeiraVez.current = false; return; }
     setTravado(true);
@@ -138,7 +151,7 @@ export default function Avaliacao() {
     if (estado === 'enviando') return;
     const corpo = {id: id.current, ...resp,
       ...Object.fromEntries((Object.keys(contato) as (keyof Contato)[]).map(k => [k, limpar(k, contato[k])])),
-      consentimento: aceite, website: armadilha.current?.value || '', origem: origem.current,
+      consentimento: aceite, website: armadilha.current?.value || '', origem: origemDoEnvio(),
       ...(calculo ? {calculo_faltas: calculo} : {})};
     if (!aceite || !envioSchema.safeParse(corpo).success) {
       setMostrarErros(true);
@@ -172,7 +185,7 @@ export default function Avaliacao() {
       <p className="cl-form__ok-rotulo">Falta só 1 passo</p>
       <h3 ref={titulo} tabIndex={-1}>{contato.nome.trim().split(' ')[0]}, você está a 1 passo de mudar a realidade da sua clínica.</h3>
       {calculo && calculo.perda_mes > 0 && <p className="cl-form__ok-perda">As faltas custam <b>{reais(calculo.perda_mes)} por mês</b> para a {contato.clinica.trim()}.</p>}
-      <p className="cl-form__ok-texto">Toque no botão e envie a mensagem que já está escrita para o Gustavo, com a sua prioridade{calculo && calculo.perda_mes > 0 ? ' e a sua conta' : ''}. O diagnóstico só é marcado depois que ela chega.</p>
+      <p className="cl-form__ok-texto">Toque no botão e envie a mensagem que já está escrita para o Gustavo, com a sua prioridade{calculo && calculo.perda_mes > 0 ? ' e a sua conta' : ''}. A Lia, nossa inteligência artificial, te liga de segunda a sexta, das 9h às 18h, para confirmar a conta. Se fechar, o Gustavo confirma o horário do diagnóstico.</p>
       <a className="cl-btn cl-form__whats" href={mensagemWhatsApp(resp, contato, calculo)} target="_blank" rel="noopener"
         data-cta="whatsapp" onClick={() => medir(EVENTOS.whatsapp, {}, {eventID: `${id.current}-wa`})}>
         <Icon name="conversa" size={20} />Mandar mensagem no WhatsApp
@@ -196,7 +209,7 @@ export default function Avaliacao() {
       <div className="cl-form__cab">
         <p className="cl-form__passo">Passo {passo + 1} de {TOTAL}</p>
         <h3 ref={titulo} tabIndex={-1}>{etapa ? etapa.titulo : 'Para onde a gente responde'}</h3>
-        <p className="cl-form__apoio">{etapa ? etapa.apoio : 'Depois de enviar, você manda a mensagem pronta para o Gustavo no WhatsApp e ele marca o diagnóstico.'}</p>
+        <p className="cl-form__apoio">{etapa ? etapa.apoio : 'A Lia, nossa inteligência artificial, liga para confirmar a conta. O Gustavo confirma o horário do diagnóstico pelo WhatsApp.'}</p>
         {calculo && calculo.perda_mes > 0 && <p className="cl-form__conta"><Icon name="agenda" size={16} />
           <span>Sua conta de faltas vai junto: <b>{reais(calculo.perda_mes)} por mês</b></span></p>}
         {!etapa && !(calculo && calculo.perda_mes > 0) && <p className="cl-form__conta"><Icon name="agenda" size={16} />
@@ -207,10 +220,12 @@ export default function Avaliacao() {
       const erro = mostrarErros && !resp[c];
       return <fieldset key={c} data-campo={c} className={`cl-campo${erro ? ' cl-campo--erro' : ''}`} aria-describedby={erro ? `${c}-erro` : undefined}>
         <legend>{perguntas[c].titulo}</legend>
+        {calculo && (DA_CONTA as readonly Pergunta[]).includes(c) && !trocadas.current.has(c) &&
+          <p className="cl-campo__da-conta">Marcado pela sua conta da calculadora. Troque se precisar.</p>}
         <div className="cl-opcoes">
           {perguntas[c].opcoes.map(([valor, texto]) => <label key={valor} className="cl-opcao">
             <input type="radio" name={c} value={valor} checked={resp[c] === valor} aria-invalid={erro || undefined}
-              onChange={() => setResp(r => ({...r, [c]: valor}))} />
+              onChange={() => { trocadas.current.add(c); setResp(r => ({...r, [c]: valor})); }} />
             <span>{texto}</span>
           </label>)}
         </div>
@@ -238,7 +253,7 @@ export default function Avaliacao() {
       <div className="cl-aceite-bloco">
         <label className={`cl-aceite${mostrarErros && !aceite ? ' cl-campo--erro' : ''}`}>
           <input type="checkbox" checked={aceite} onChange={e => setAceite(e.target.checked)} />
-          <span>Concordo que a InovaSensor use estes dados para falar comigo sobre o diagnóstico, como explica a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span>
+          <span>Concordo que a InovaSensor use estes dados para falar comigo sobre o diagnóstico, por WhatsApp e por ligação, inclusive com assistente de inteligência artificial, como explica a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span>
         </label>
         {mostrarErros && !aceite && <p className="cl-erro" role="alert">Marque a concordância para enviar.</p>}
       </div>

@@ -21,7 +21,7 @@ export default function Privacy() {
         </p>
 
         <h2>Quais dados coletamos</h2>
-        <p>No pedido do Diagnóstico de 1 hora (gratuito) para clínicas, pedimos:</p>
+        <p>No pedido do Diagnóstico de 1 hora para clínicas, pedimos:</p>
         <ul>
           <li>nome;</li>
           <li>número de WhatsApp;</li>
@@ -29,7 +29,7 @@ export default function Privacy() {
           <li>tipo de clínica (por exemplo, odontológica, estética, dermatologia ou médica);</li>
           <li>seu papel na clínica;</li>
           <li>número de profissionais que atendem;</li>
-          <li>tamanho da recepção;</li>
+          <li>atendimentos por mês, horários marcados que ficam vazios por semana e valor médio da consulta;</li>
           <li>a maior dor da operação hoje;</li>
           <li>prazo em que pretende começar.</li>
         </ul>
@@ -116,7 +116,7 @@ export default function Privacy() {
         <p>
           Se esta política mudar, a nova versão será publicada nesta página com a data atualizada.
         </p>
-        <p>Versão de 28 de outubro de 2026.</p>
+        <p>Versão de 20 de dezembro de 2026.</p>
       </main>
     </div>
   );

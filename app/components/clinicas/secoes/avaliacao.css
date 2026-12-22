@@ -142,6 +142,7 @@
 /* Perguntas de escolha: chips grandes */
 .s-avaliacao .cl-campo{border:0;margin:0;padding:0;min-width:0}
 .s-avaliacao .cl-campo legend{padding:0;margin-bottom:10px;font:600 17px/1.35 var(--f-texto);color:var(--tinta)}
+.s-avaliacao .cl-campo__da-conta{margin:-4px 0 10px;font:500 13px/1.35 var(--f-mono);color:var(--rosa-forte)}
 .s-avaliacao .cl-opcoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
 .s-avaliacao [data-campo=dor] .cl-opcoes{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .s-avaliacao .cl-opcao{position:relative;display:block;cursor:pointer}

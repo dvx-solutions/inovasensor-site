@@ -116,10 +116,10 @@ A equipe continua no comando. Quem define condição é a clínica, quem respond
 
 A InovaSensor coloca IA na operação de clínicas: mapeia a rotina, aplica IA na agenda, no WhatsApp e no orçamento, e capacita a equipe. A IA responde o que a diretriz da clínica liberar e passa o resto para a equipe.
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).
 
 ## Por onde começar?
 
 Se a agenda também tem buraco, comece pela falta: [quanto custa uma falta na clínica](/blog/quanto-custa-uma-falta-na-clinica). A [calculadora de faltas](https://www.inovasensor.com.br/#faltas) faz a conta com o seu ticket e a sua taxa. Para o orçamento, a conta de cima basta: os números do último mês já mostram quanto está parado.
 
-Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora](https://www.inovasensor.com.br/#avaliacao).

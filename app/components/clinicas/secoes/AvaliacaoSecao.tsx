@@ -6,8 +6,8 @@ import {EVENTOS, medir} from '../medir';
 import './avaliacao.css';
 
 const depois: {icone: IconName; tag: string; texto: string}[] = [
-  {icone: 'conversa', tag: 'No WhatsApp', texto: 'Você manda a mensagem pronta para o Gustavo e ele marca um horário com você.'},
-  {icone: 'agenda', tag: 'No diagnóstico', texto: 'Olhamos como a agenda e o WhatsApp funcionam hoje e mostramos onde estão as faltas e os buracos.'},
+  {icone: 'conversa', tag: 'A conferência', texto: 'Você manda a mensagem pronta no WhatsApp. A Lia, nossa inteligência artificial, te liga de segunda a sexta, das 9h às 18h, para confirmar a conta.'},
+  {icone: 'agenda', tag: 'No diagnóstico', texto: 'Se a conta fechar, o Gustavo confirma o horário com você. É 1 hora, por vídeo, com os seus números na mesa.'},
   {icone: 'orcamento', tag: 'A proposta', texto: 'Se fizer sentido, você recebe a proposta mensal para o tamanho da sua clínica.'},
 ];
 
@@ -89,9 +89,9 @@ export default function AvaliacaoSecao() {
 
     <div className="cl-wrap s-avaliacao__grade">
       <header className="s-avaliacao__cab">
-        <p className="cl-kicker s-avaliacao__kicker">Diagnóstico de 1 hora, gratuito</p>
+        <p className="cl-kicker s-avaliacao__kicker">Diagnóstico de 1 hora</p>
         <h2 id="avaliacao-titulo" className="cl-h2 s-avaliacao__titulo">Descubra quanto a sua agenda <em>está deixando na mesa</em></h2>
-        <p className="cl-lead s-avaliacao__lead">O Diagnóstico de 1 hora é gratuito e leva uns 2 minutos para pedir. Se você usou a calculadora, a sua conta vai junto. Sem compromisso. O valor do serviço mensal só é combinado depois, se fizer sentido para você.</p>
+        <p className="cl-lead s-avaliacao__lead">Pedir o Diagnóstico de 1 hora leva uns 2 minutos. Se você usou a calculadora, a sua conta vai junto. O valor do serviço mensal só é combinado depois, se fizer sentido para você.</p>
       </header>
 
       <div className="s-avaliacao__linha">
@@ -111,7 +111,6 @@ export default function AvaliacaoSecao() {
       </div>
       <div className="s-avaliacao__palco">
         <span className="s-avaliacao__placa" aria-hidden="true" />
-        <span className="s-avaliacao__selo s-avaliacao__selo--a" aria-hidden="true"><Icon name="check" size={14} />Sem compromisso</span>
         <div className="s-avaliacao__cartao-form" ref={formRef}>
           <span className="s-avaliacao__anel" aria-hidden="true" />
           <div className="s-avaliacao__miolo"><Avaliacao /></div>

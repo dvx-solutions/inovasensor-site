@@ -59,7 +59,7 @@ function Sobre() {
           <li><strong>Aplicar.</strong> Colocamos a IA nos pontos que mais pesam, seguindo a diretriz da clínica: o que a IA responde e o que passa para a equipe.</li>
           <li><strong>Capacitar.</strong> Treinamos a recepção para usar no dia a dia e acompanhamos os números.</li>
         </ol>
-        <p>A entrada é o <a href="/#avaliacao">Diagnóstico de 1 hora</a>, online e gratuito. Não tem teste grátis: se fizer sentido, vem a proposta e depois a implantação.</p>
+        <p>A entrada é o <a href="/#avaliacao">Diagnóstico de 1 hora</a>, online. Não tem teste grátis: se fizer sentido, vem a proposta e depois a implantação.</p>
 
         <h2>Para quem é?</h2>
         <p>{PERGUNTAS[4].r}</p>

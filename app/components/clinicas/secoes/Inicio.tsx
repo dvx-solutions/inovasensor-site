@@ -1,5 +1,4 @@
 import {Fragment, useEffect, useRef, type CSSProperties} from 'react';
-import {CTA} from '../cta';
 import {Icon, type IconName} from '../icons';
 import {gsap, reduzido, celular, temWebGL, aoVisivel} from '../motion';
 import './inicio.css';
@@ -10,8 +9,8 @@ const WHATS = 'M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1
 const Svg = ({d, size = 16}: {d: string; size?: number}) =>
   <svg width={size} height={size} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d={d} /></svg>;
 
-const LINHA1 = 'Cada falta é uma cadeira vazia.';
-const LINHA2 = 'E cadeira vazia custa todo dia.';
+const LINHA1 = 'Paciente cancelou às 9h.';
+const LINHA2 = 'Quem preenche esse horário ainda hoje?';
 
 // Cada palavra numa máscara; a subida é CSS (roda no primeiro paint, sem esperar a hidratação).
 function Palavras({texto, de}: {texto: string; de: number}) {
@@ -20,13 +19,14 @@ function Palavras({texto, de}: {texto: string; de: number}) {
 }
 
 // Cartões do plano 2D (fallback sem WebGL / movimento reduzido). Posições em % do palco.
+// Textos provisórios (aguardam a copy do Dan): os mesmos passos da cena 3D.
 const PLANO: {rotulo: string; icone: IconName | 'whats'; x: number; y: number; mx: number; my: number; r: number; ok?: boolean}[] = [
-  {rotulo: 'WhatsApp', icone: 'whats', x: 6, y: 8, mx: 3, my: 5, r: -8},
-  {rotulo: 'Orçamento', icone: 'orcamento', x: 62, y: 4, mx: 56, my: 3, r: 7},
-  {rotulo: 'Pacientes sumidos', icone: 'volta', x: 0, y: 36, mx: 0, my: 64, r: 4},
-  {rotulo: 'Resumo da semana', icone: 'numeros', x: 66, y: 34, mx: 50, my: 31, r: -6},
-  {rotulo: 'Agenda', icone: 'agenda', x: 58, y: 64, mx: 47, my: 62, r: 0, ok: true},
-  {rotulo: 'Pós-consulta', icone: 'estrela', x: 54, y: 76, mx: 42, my: 80, r: 0, ok: true},
+  {rotulo: 'Confirmação', icone: 'whats', x: 6, y: 8, mx: 3, my: 5, r: -8},
+  {rotulo: 'Exceção', icone: 'conversa', x: 62, y: 4, mx: 56, my: 3, r: 7},
+  {rotulo: 'Cancelamento', icone: 'agenda', x: 0, y: 36, mx: 0, my: 64, r: 4},
+  {rotulo: 'Central', icone: 'numeros', x: 66, y: 34, mx: 50, my: 31, r: -6},
+  {rotulo: 'Vaga do dia', icone: 'volta', x: 58, y: 64, mx: 47, my: 62, r: 0, ok: true},
+  {rotulo: 'Reagendamento', icone: 'estrela', x: 54, y: 76, mx: 42, my: 80, r: 0, ok: true},
 ];
 
 export default function Inicio() {
@@ -62,7 +62,8 @@ export default function Inicio() {
     };
   }, []);
 
-  // Cartão 2D vivo: mensagem chega, IA prepara, a Júlia envia. Depois, lembretes aprovados.
+  // Cartão 2D vivo (textos provisórios): a operação confirma pelo WhatsApp, a Ana cancela e a vaga é
+  // oferecida no mesmo dia a quem aceita reagendar. Depois, a Central: a recepção entra na exceção.
   useEffect(() => {
     const demo = demoRef.current;
     if (!demo) return;
@@ -84,7 +85,6 @@ export default function Inicio() {
         .set('[data-a="msg"]', {autoAlpha: 1, y: 0})
         .set('[data-a="chip"],[data-a="rascunho"]', {autoAlpha: 0, y: 12})
         .set('[data-a="ok"]', {autoAlpha: 0, y: 8})
-        .set('[data-a="botao"]', {autoAlpha: 1, scale: 1})
         .set(dedo, {autoAlpha: 0, x: 70, y: 46, scale: 1})
         .call(() => { texto.textContent = ''; digitar.n = 0; })
                 // a mensagem da Ana já está na tela desde o primeiro paint; só ganha um toque de chegada
@@ -92,12 +92,7 @@ export default function Inicio() {
         .to('[data-a="chip"]', {autoAlpha: 1, y: 0, duration: .45}, .7)
         .to('[data-a="rascunho"]', {autoAlpha: 1, y: 0, duration: .4}, 1.05)
         .to(digitar, {n: completo.length, duration: 1.9, ease: 'none', onUpdate: () => { texto.textContent = completo.slice(0, Math.round(digitar.n)); }}, 1.2)
-        .to(dedo, {autoAlpha: 1, x: 0, y: 0, duration: .6, ease: 'power2.inOut'}, 3.5)
-        .to(dedo, {scale: .78, duration: .12, yoyo: true, repeat: 1}, 4.15)
-        .to('[data-a="botao"]', {scale: .94, duration: .12, yoyo: true, repeat: 1}, 4.15)
-        .to('[data-a="botao"]', {autoAlpha: 0, duration: .2}, 4.45)
-        .to('[data-a="ok"]', {autoAlpha: 1, y: 0, duration: .45, ease: 'back.out(2)'}, 4.5)
-        .to(dedo, {autoAlpha: 0, y: 14, duration: .3}, 4.6)
+        .to('[data-a="ok"]', {autoAlpha: 1, y: 0, duration: .45, ease: 'back.out(2)'}, 3.6)
         // ciclo B: agenda de amanhã
         .to(A, {autoAlpha: 0, y: -10, duration: .45, ease: 'power2.in'}, 7.2)
         .set(A, {y: 0})
@@ -132,16 +127,16 @@ export default function Inicio() {
 
     <div className="cl-wrap ini-grade">
       <div className="ini-texto">
-        <p className="cl-kicker ini-kicker">Para clínicas com faltas e buracos na agenda</p>
+        <p className="cl-kicker ini-kicker">Para clínicas com agenda que vaza toda semana</p>
         <h1 id="inicio-titulo" className="ini-h1">
           <span className="ini-l1"><Palavras texto={LINHA1} de={0} /></span>{' '}
           <span className="ini-l2"><Palavras texto={LINHA2} de={LINHA1.split(' ').length} /></span>
         </h1>
-        <p className="cl-lead ini-lead">A gente monta no WhatsApp da sua clínica a confirmação da véspera, o encaixe quando alguém desmarca e o retorno de quem sumiu. A IA cuida do repetitivo, sua equipe mantém o comando e a recepção para de correr atrás da agenda.</p>
+        <p className="cl-lead ini-lead">Sua recepção confirma a consulta. O problema é o horário que abre quando o paciente cancela e morre vazio. A InovaSensor confirma pelo WhatsApp e oferece a vaga no mesmo dia para quem aceita reagendar. Sua recepção acompanha pela Central e entra nas exceções.</p>
         <div className="ini-acao">
-          <a className="cl-btn ini-cta" href="#avaliacao" data-cta="avaliacao" data-cta-pos="hero">{CTA}<Icon name="seta" size={20} /></a>
-          <p className="ini-garantia"><span className="ini-garantia__ic" aria-hidden="true"><Icon name="check" size={14} /></span>Odontologia estética e dermatologia. Diagnóstico de 1 hora gratuito, sem compromisso.</p>
-          <a className="ini-calc" href="#faltas">Calcule quanto as faltas custam para você<Icon name="seta" size={16} /></a>
+          <a className="cl-btn ini-cta" href="#faltas" data-cta="calculadora" data-cta-pos="hero">Fazer a conta da minha agenda<Icon name="seta" size={20} /></a>
+          <p className="ini-garantia"><span className="ini-garantia__ic" aria-hidden="true"><Icon name="check" size={14} /></span>Só marcamos o Diagnóstico de 1 hora se a conta fechar.</p>
+          <a className="ini-calc" href="#avaliacao" data-cta="avaliacao" data-cta-pos="hero-link">Já sei os meus números: ir para o formulário<Icon name="seta" size={16} /></a>
         </div>
       </div>
 
@@ -155,11 +150,11 @@ export default function Inicio() {
             <span className="ini-plano__nucleo" />
             {PLANO.map(c => <span key={c.rotulo} className={`ini-plano__cartao${c.ok ? ' is-ok' : ''}`} style={{'--x': `${c.x}%`, '--y': `${c.y}%`, '--mx': `${c.mx}%`, '--my': `${c.my}%`, '--r': `${c.r}deg`} as CSSProperties}>
               <span className="ini-plano__ic">{c.icone === 'whats' ? <Svg d={WHATS} size={18} /> : <Icon name={c.icone} size={18} />}</span>
-              <span className="ini-plano__txt"><b>{c.rotulo}</b><small>{c.ok ? 'Aprovado pela recepção' : 'pendente'}</small></span>
+              <span className="ini-plano__txt"><b>{c.rotulo}</b><small>{c.ok ? 'Resolvido na Central' : 'pendente'}</small></span>
             </span>)}
           </div>
         </div>
-        <p className="ini-legenda" ref={legRef} aria-hidden="true"><span data-legenda-texto><span className="ini-so-mouse">Clique</span><span className="ini-so-toque">Toque</span> num cartão: veja o que a IA preparou</span></p>
+        <p className="ini-legenda" ref={legRef} aria-hidden="true"><span data-legenda-texto><span className="ini-so-mouse">Clique</span><span className="ini-so-toque">Toque</span> num cartão: veja o que a operação fez</span></p>
 
         <div className="ini-demo" ref={demoRef} aria-hidden="true">
           <span className="cl-demo-rotulo ini-demo__rotulo">Demonstração · dados fictícios</span>
@@ -167,39 +162,38 @@ export default function Inicio() {
             <div className="ini-cena" data-cena="a">
               <div className="ini-cab ini-cab--a">
                 <span className="ini-av">A</span>
-                <span className="ini-cab__nome"><b>Ana</b><small>WhatsApp da clínica · 08:12</small></span>
+                <span className="ini-cab__nome"><b>Ana</b><small>Confirmação · consulta de amanhã, 9h</small></span>
                 <span className="ini-cab__canal"><Svg d={WHATS} size={16} /></span>
               </div>
-              <p className="ini-bolha ini-bolha--pac" data-a="msg"><small className="ini-bolha__de">Ana · WhatsApp · 08:12</small>Tem horário amanhã de manhã?</p>
-              <p className="ini-chip" data-a="chip"><Svg d={BRILHO} size={14} />IA preparou a resposta</p>
-              <p className="ini-bolha ini-bolha--ia" data-a="rascunho"><span data-a="texto">Oi, Ana! Amanhã temos 9h ou 10h30. Qual fica melhor para você?</span><i className="ini-caret" /></p>
+              <p className="ini-bolha ini-bolha--pac" data-a="msg"><small className="ini-bolha__de">Ana · WhatsApp · 17:42</small>Não vou conseguir ir amanhã.</p>
+              <p className="ini-chip" data-a="chip"><Svg d={BRILHO} size={14} />Vaga das 9h livre</p>
+              <p className="ini-bolha ini-bolha--ia" data-a="rascunho"><span data-a="texto">Tudo bem, Ana! Liberei o seu horário. Quer remarcar para outro dia?</span><i className="ini-caret" /></p>
               <div className="ini-pe">
-                <span className="ini-botao" data-a="botao">Enviar<Icon name="seta" size={14} /></span>
-                <span className="ini-ok" data-a="ok"><span className="ini-ok__ic"><Icon name="check" size={12} /></span>Enviado pela Júlia</span>
+                <span className="ini-ok" data-a="ok"><span className="ini-ok__ic"><Icon name="check" size={12} /></span>Vaga oferecida a quem aceita reagendar</span>
               </div>
             </div>
 
             <div className="ini-cena ini-cena--b" data-cena="b">
               <div className="ini-cab ini-cab--b">
                 <span className="ini-av ini-av--ic"><Icon name="agenda" size={16} /></span>
-                <span className="ini-cab__nome"><b>Agenda de amanhã</b><small>Recepção · 17:40</small></span>
+                <span className="ini-cab__nome"><b>Central da recepção</b><small>Agenda de amanhã · 17:50</small></span>
               </div>
-              <small className="ini-bolha__de ini-de-b">Agenda de amanhã · Recepção · 17:40</small>
-              <p className="ini-alerta" data-b="alerta"><span className="ini-alerta__ponto" />3 consultas de amanhã sem confirmação</p>
-              <p className="ini-chip" data-b="chip"><Svg d={BRILHO} size={14} />Lembretes prontos</p>
+              <small className="ini-bolha__de ini-de-b">Central da recepção · Agenda de amanhã · 17:50</small>
+              <p className="ini-alerta" data-b="alerta"><span className="ini-alerta__ponto" />1 exceção para a recepção</p>
+              <p className="ini-chip" data-b="chip"><Svg d={BRILHO} size={14} />Confirmações de amanhã</p>
               <ul className="ini-lista">
-                {[['Marcos', '08:30'], ['Carla', '10:00'], ['Paulo', '14:15']].map(([n, h]) =>
-                  <li key={n} data-b="linha"><span className="ini-lista__h">{h}</span><span className="ini-lista__n">{n}</span><span className="ini-lista__st">lembrete pronto</span><span className="ini-lista__ck" data-b="check"><Icon name="check" size={11} /></span></li>)}
+                {[['Marcos', '09:00', 'aceitou a vaga'], ['Carla', '10:00', 'confirmou'], ['Paulo', '14:15', 'pediu atendente']].map(([n, h, st]) =>
+                  <li key={n} data-b="linha"><span className="ini-lista__h">{h}</span><span className="ini-lista__n">{n}</span><span className="ini-lista__st">{st}</span><span className="ini-lista__ck" data-b="check"><Icon name="check" size={11} /></span></li>)}
               </ul>
               <div className="ini-pe">
-                <span className="ini-botao" data-b="botao">Aprovar<Icon name="check" size={14} /></span>
-                <span className="ini-ok" data-b="ok"><span className="ini-ok__ic"><Icon name="check" size={12} /></span>Aprovado pela Júlia</span>
+                <span className="ini-botao" data-b="botao">Assumir<Icon name="check" size={14} /></span>
+                <span className="ini-ok" data-b="ok"><span className="ini-ok__ic"><Icon name="check" size={12} /></span>Júlia assumiu o caso do Paulo</span>
               </div>
             </div>
           </div>
           <span className="ini-dedo" data-a="dedo" />
         </div>
-        <p className="cl-sr">Demonstração com dados fictícios: a paciente Ana pergunta no WhatsApp se tem horário amanhã de manhã. A IA prepara a resposta e a recepcionista Júlia revisa e envia. Depois, a IA prepara os lembretes das consultas de amanhã que ainda não foram confirmadas e a recepção aprova.</p>
+        <p className="cl-sr">Demonstração com dados fictícios: a operação confirma pelo WhatsApp a consulta de amanhã da paciente Ana. Ana responde que não vai conseguir ir, o horário das 9h fica livre e é oferecido no mesmo dia para quem aceita reagendamento. Marcos aceita e fica com a vaga. Na Central, a recepção acompanha as confirmações e a recepcionista Júlia assume a exceção do Paulo, que pediu para falar com alguém.</p>
       </div>
     </div>
 
