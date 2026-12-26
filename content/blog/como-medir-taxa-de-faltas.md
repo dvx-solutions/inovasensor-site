@@ -12,7 +12,7 @@ faq:
   - p: "Qual fórmula usar para a taxa de faltas?"
     r: "Faltas do período divididas pelas consultas agendadas no mesmo período, vezes 100. Com 36 faltas em 400 agendamentos (exemplo), a taxa é 9%."
   - p: "Qual taxa de faltas é normal?"
-    r: "Não existe número único para clínica particular. As três pesquisas citadas neste artigo medem saúde pública ou hospitalar e registraram taxas entre 19,2% e 38,6%. Compare a sua com a própria série mensal."
+    r: "Não existe número único para clínica particular. As pesquisas citadas neste artigo medem saúde pública ou hospitalar, e as taxas médias delas vão de 18,8% a 38,6%. Compare a sua com a própria série mensal."
   - p: "Com que frequência medir a taxa de faltas?"
     r: "Todo mês, com o mesmo critério. Uma apuração semanal ajuda a achar um dia ou profissional com problema, mas a conclusão deve vir da série mensal."
 fontes:
@@ -76,14 +76,14 @@ Cortes que costumam mostrar onde está o problema:
 Não existe número único para clínica particular. As pesquisas abaixo medem outros serviços, por isso servem de contexto, e não de meta:
 
 - Revisão de 105 estudos (Dantas et al., 2018): média de cerca de 23% de faltas. A faixa vai de 13,2% na Oceania a 43,0% na África.
-- Unidade básica de saúde de Pelotas, RS (Silveira et al., 2018): 598 faltas em 3.131 consultas agendadas, entre julho de 2016 e abril de 2017.
-- Consultas especializadas do SUS no Espírito Santo (Beltrame et al., 2020): taxa média de 38,6%, entre 2014 e 2016.
+- Unidade básica de saúde de Pelotas, RS (Silveira et al., 2018): 598 faltas em 3.131 consultas agendadas, com prevalência de 19,2%. A coleta foi de um mês de cada estação, entre julho de 2016 e abril de 2017.
+- Consultas especializadas do SUS na Região Metropolitana do Espírito Santo (Beltrame et al., 2020): taxa média de 38,6%, entre 2014 e 2016.
 
 Uma taxa é alta para a sua clínica quando sobe em relação à própria média, medida com a mesma regra.
 
 ## O lembrete muda a taxa de faltas?
 
-Pouco, segundo o estudo de Kheirkhah et al. (2016). Em dez clínicas de um sistema hospitalar de veteranos nos Estados Unidos, o resumo registra queda de 16,3% para 15,8% com lembrete telefônico centralizado. Os autores concluíram que o lembrete reduziu a taxa só de forma modesta.
+Pouco, segundo o estudo de Kheirkhah et al. (2016). Num centro médico de veteranos em Houston, nos Estados Unidos, a taxa caiu de 16,3% para 15,8% com lembrete telefônico centralizado. Os autores concluíram que o lembrete reduziu a taxa só de forma modesta.
 
 Isso não quer dizer que a confirmação não funciona na sua clínica. Quer dizer que a única forma de saber é medir antes e depois, com o mesmo critério. Veja como funciona a [confirmação de consulta no WhatsApp](/blog/confirmacao-de-consulta-no-whatsapp).
 
