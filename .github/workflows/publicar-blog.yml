@@ -9,6 +9,9 @@ name: Publicar artigo do blog
 on:
   issue_comment:
     types: [created]
+  # O Revisor do 360-agents aprova por revisão do PR, e não por comentário.
+  pull_request_review:
+    types: [submitted]
   workflow_dispatch:
     inputs:
       pr:
@@ -17,7 +20,7 @@ on:
 
 # Uma fila por PR: com um grupo só, o GitHub cancela quem está esperando quando chega o terceiro.
 concurrency:
-  group: publicar-blog-${{ github.event.issue.number || inputs.pr }}
+  group: publicar-blog-${{ github.event.issue.number || github.event.pull_request.number || inputs.pr }}
   cancel-in-progress: false
 
 permissions:
@@ -30,12 +33,16 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' || (
       github.event.issue.pull_request &&
-      contains(github.event.comment.body, 'Pronto para publicar') &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+      startsWith(github.event.comment.body, 'Pronto para publicar') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) || (
+      github.event_name == 'pull_request_review' &&
+      startsWith(github.event.review.body, 'Pronto para publicar') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association))
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      PR: ${{ github.event.issue.number || inputs.pr }}
+      PR: ${{ github.event.issue.number || github.event.pull_request.number || inputs.pr }}
     steps:
       - name: Conferir o PR
         id: pr
