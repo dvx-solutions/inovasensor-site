@@ -5,10 +5,10 @@ categoria: recepcao-e-whatsapp
 publicado: 2026-12-29
 atualizado: 2026-12-29
 palavraChave: "em quanto tempo a clínica deve responder no WhatsApp?"
-resposta: "Não há prazo oficial. Levantamentos de 2026 de três fornecedores de atendimento mostram que a conversa continua mais quando a equipe responde em até 5 minutos. Fora do horário, a espera mediana com a equipe chegou a 47 minutos. Meça a sua clínica por 30 dias e compare."
+resposta: "Não há prazo oficial. Clinia e Certu, em levantamentos de 2026, mostram que a conversa continua mais quando a primeira resposta sai em até 5 minutos. Fora do horário, a espera mediana com a equipe foi de 47 minutos (Agência do Médico, 2026). Sugestão InovaSensor: até 5 minutos no horário. Meça a sua clínica por 30 dias."
 faq:
   - p: "Qual é o tempo ideal para responder no WhatsApp da clínica?"
-    r: "Não há prazo oficial. Nos levantamentos de 2026 que lemos, a conversa continua mais quando a primeira resposta sai em até 5 minutos. Meça o tempo da sua clínica por 30 dias e defina a meta com esse número."
+    r: "Não há prazo oficial. Clinia e Certu, em 2026, mostram que a conversa continua mais quando a primeira resposta sai em até 5 minutos. Meça o tempo da sua clínica por 30 dias e defina a meta com esse número."
   - p: "Posso responder no WhatsApp depois de 24 horas?"
     r: "Só com modelo aprovado pela Meta. Texto livre vale dentro da janela de 24 horas, que começa na última mensagem do paciente e se renova a cada nova mensagem dele."
   - p: "A IA pode responder fora do horário?"
@@ -28,7 +28,7 @@ fontes:
 
 **Em resumo**
 
-- Não existe prazo oficial. Os levantamentos de 2026 mostram que a conversa continua mais quando a equipe responde em até 5 minutos, e que a queda aumenta a cada faixa de espera.
+- Não existe prazo oficial. Clinia e Certu, em levantamentos de 2026, mostram que a conversa continua mais quando a equipe responde em até 5 minutos, e que a queda aumenta a cada faixa de espera.
 - Fora do horário, a espera mediana com a equipe foi de 47 minutos, e quase a metade dos pacientes esperou mais de 1 hora (Agência do Médico, 2026).
 - A meta da sua clínica sai da sua medição: 30 dias, separados por horário, com a mediana.
 
@@ -40,7 +40,7 @@ Nenhum dos levantamentos abertos que lemos fixa um prazo ideal. O que eles mostr
 
 ## O que os dados de 2026 mostram sobre a espera?
 
-Três fornecedores de atendimento para clínicas publicaram dados de 2026. São números das bases dessas empresas, medidos com método próprio. Por isso não somamos nem tiramos média entre eles: cada tabela fica com a sua fonte.
+Três fornecedores de atendimento publicaram dados de 2026. São números das bases dessas empresas, medidos com método próprio. Por isso não somamos nem tiramos média entre eles: cada tabela fica com a sua fonte.
 
 Quando a primeira resposta é de uma pessoa, a parte de pacientes que volta a escrever em até 24 horas cai assim:
 
@@ -76,7 +76,7 @@ Exemplo, com números inventados para a conta:
 
 - 300 primeiros contatos por mês (exemplo).
 - 22% chegam fora do horário: 66 contatos (Agência do Médico, 2026).
-- No pior caso do exemplo, todos esperam mais de 4 horas. A conversa cai de 88% (até 5 min) para 70% (mais de 4 h), uma queda de 18 pontos (Clinia, 2026). 66 × 0,18 = 11,88 conversas que param.
+- Curva da Clinia (2026), medida só em dias úteis, das 7h às 19h, usada como ilustração: no pior caso do exemplo, todos esperam mais de 4 horas. A conversa cai de 88% (até 5 min) para 70% (mais de 4 h), uma queda de 18 pontos. Fora desse recorte, use a sua medição. 66 × 0,18 = 11,88 conversas que deixariam de continuar.
 - Suponha que 30% de quem continua agende (exemplo, sem fonte: meça o seu). 11,88 × 0,30 = 3,56 consultas.
 - Valor de uma primeira consulta de exemplo: R$ 400. 3,56 × R$ 400 = R$ 1.425,60 por mês.
 
@@ -117,9 +117,9 @@ Na dúvida clínica ou queixa, a IA não opina sobre o caso. Ela avisa que a equ
 
 ## Onde a IA entra, e onde fica a equipe?
 
-Medir é o primeiro passo. Quem responde é outra decisão. A Agência do Médico mediu a IA em 24 segundos na mediana, de dia e de noite. Ela resolve a espera fora do expediente sem alguém olhar o celular.
+Medir é o primeiro passo. Quem responde é outra decisão. A Agência do Médico mediu a IA em 24 segundos na mediana, de dia e de noite. O número é da Agência, que vende sistema de atendimento para clínicas. Na prática, a IA não depende de alguém olhar o celular fora do expediente.
 
-A janela de 24 horas define o que pode ser enviado como texto livre. Pela documentação da Meta, ela começa quando o paciente manda uma mensagem e se renova a cada nova mensagem dele. Dentro dela, a clínica responde com texto livre. Depois que a janela fecha, só modelo aprovado pode ser enviado, e só para quem aceitou receber mensagens da clínica. Por isso, uma resposta que chega no dia seguinte, depois de 24 horas do último contato, pede modelo.
+A janela de 24 horas limita o tipo de resposta que a clínica pode dar. Dentro dela, a resposta sai como texto livre. Depois que ela fecha, só modelo aprovado pela Meta. Por isso, uma resposta que demora um dia pode não sair como conversa. Como a janela funciona, veja [confirmação de consulta no WhatsApp](/blog/confirmacao-de-consulta-no-whatsapp).
 
 O que a diretriz da clínica liberar, a IA responde. Exceção, queixa, orçamento e dúvida clínica passam para a equipe, que decide. A IA não promete horário que a agenda não tem.
 
