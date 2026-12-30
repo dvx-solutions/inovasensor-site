@@ -42,7 +42,7 @@ A tabela separa cada tarefa em três colunas. A primeira coluna só vale se a di
 | WhatsApp (dúvidas gerais) | Endereço, estacionamento, documentos para o cadastro | Pergunta fora da lista aprovada | Queixa e reclamação |
 | Orçamento | Lembrar que existe orçamento enviado e perguntar se ficou dúvida | Pedido de condição comercial | Valor, condição e negociação |
 | Lembrete | Envio de confirmação com modelo aprovado, na véspera e no dia | Resposta de "não posso ir" ou pedido de remarcação | Decidir o que fazer com a vaga |
-| Lista de encaixe | Registrar nome, telefone e faixa de dia e horário; oferecer a vaga que a equipe liberou | Pedido de tipo de consulta ou de urgência | Confirmar a vaga com o paciente e marcar na agenda |
+| Lista de encaixe | Nada na lista; oferece só a vaga que a equipe já liberou | Pedido de tipo de consulta ou de urgência | Cadastro na lista, oferta da vaga e confirmação na agenda |
 
 A última coluna é a que mais importa. É nela que a equipe continua dona da decisão. Como a lista de encaixe funciona na prática, veja [lista de encaixe na clínica](/blog/lista-de-encaixe-na-clinica).
 
@@ -92,7 +92,7 @@ Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 ho
 
 ## Quem fica com a equipe?
 
-Orçamento, queixa, dúvida clínica, exceção e a decisão sobre remarcação ficam com a equipe. Nesses casos, a IA avisa que a equipe vai responder e registra o pedido só com nome e telefone, sem motivo, queixa ou dado de saúde. Quem responde e decide é a equipe.
+Orçamento, queixa, dúvida clínica, exceção e a decisão sobre remarcação ficam com a equipe. Nesses casos, a IA avisa que a equipe vai responder e passa a conversa para a equipe, sem resumo de motivo, queixa ou dado de saúde. Quem responde e decide é a equipe.
 
 Antes de contratar, confirme também como a sua clínica responde quando a IA não sabe. Esse caminho precisa estar na diretriz, não na memória de quem atende.
 
