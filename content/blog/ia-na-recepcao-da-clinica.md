@@ -8,7 +8,7 @@ palavraChave: "o que a IA faz na recepção de uma clínica?"
 resposta: "A IA da recepção responde sozinha só o que a diretriz da clínica liberar, como horário, endereço e confirmação aprovada. Orçamento, queixa, dúvida clínica e exceção passam para a equipe, que decide. Antes de ligar qualquer resposta, a clínica lista as 10 perguntas que mais se repetem e decide a resposta de cada uma."
 faq:
   - p: "A IA da recepção pode marcar consulta sozinha?"
-    r: "Ela pode oferecer horário livre que a agenda mostra e registrar o pedido, se a diretriz liberar. Exceção e a confirmação final do encaixe ficam com a equipe."
+    r: "Ela pode oferecer horário livre que a agenda já mostra, se a diretriz liberar. Pedido fora da agenda e a confirmação final do encaixe ficam com a equipe."
   - p: "A IA pode responder dúvida sobre procedimento?"
     r: "Só o que a clínica aprovou por escrito, sem indicação e sem orientação clínica. Dúvida clínica passa para a equipe, que decide."
   - p: "Preciso trocar de sistema para usar IA na recepção?"
@@ -28,7 +28,7 @@ fontes:
 
 ## O que a IA faz na recepção de uma clínica?
 
-A IA da recepção responde mensagens de paciente no WhatsApp, dentro e fora do horário, com as respostas que a clínica autorizou. Ela não improvisa. Quando a pergunta cai fora da lista, a IA avisa que a equipe vai responder e passa a conversa adiante.
+IA na recepção é o atendimento automático de mensagens de paciente, no WhatsApp, feito só com as respostas que a clínica autorizou por escrito. A IA da recepção responde dentro e fora do horário. Ela não improvisa. Quando a pergunta cai fora da lista, a IA avisa que a equipe vai responder e passa a conversa adiante.
 
 Quem define o que ela responde é a clínica, na diretriz escrita. A InovaSensor mapeia essa rotina com a equipe antes de aplicar qualquer resposta.
 
@@ -47,7 +47,7 @@ A última coluna é a que mais importa. É nela que a equipe continua dona da de
 
 ## Como a IA decide o que responder sozinha?
 
-Ela segue a diretriz da clínica, não a própria interpretação. Três regras valem para qualquer clínica:
+Três regras valem para qualquer clínica:
 
 1. Responde só o que está escrito na diretriz. Pergunta sem resposta escrita vai para a equipe.
 2. Não opina sobre sintoma, caso clínico, resultado de exame ou indicação de procedimento.
@@ -91,7 +91,7 @@ Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 ho
 
 ## Quem fica com a equipe?
 
-Orçamento, queixa, dúvida clínica, exceção e a decisão sobre remarcação ficam com a equipe. Nesses casos, a IA avisa que a equipe vai responder e passa a conversa para a equipe, sem resumo de motivo, queixa ou dado de saúde. Quem responde e decide é a equipe.
+Orçamento, queixa, dúvida clínica, exceção e a decisão sobre remarcação ficam com a equipe. Nesses casos, a IA avisa que a equipe vai responder e passa a conversa para a equipe, sem resumo de motivo, queixa ou dado de saúde.
 
 Antes de contratar, confirme também como a sua clínica responde quando a IA não sabe. Esse caminho precisa estar na diretriz, não na memória de quem atende.
 
