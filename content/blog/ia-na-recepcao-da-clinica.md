@@ -41,7 +41,7 @@ A tabela separa cada tarefa em três colunas. A primeira coluna só vale se a di
 | Agenda | Horário de funcionamento e horário livre que a agenda mostra | Pedido de horário que a agenda não tem | Encaixe final e exceção de agenda |
 | WhatsApp (dúvidas gerais) | Endereço, estacionamento, documentos para o cadastro | Pergunta fora da lista aprovada | Queixa e reclamação |
 | Orçamento | Lembrar que existe orçamento enviado e perguntar se ficou dúvida | Pedido de condição comercial | Valor, condição e negociação |
-| Lembrete | Envio de confirmação com modelo aprovado pela Meta, na véspera e no dia | Resposta de "não posso ir" ou pedido de remarcação | Decidir o que fazer com a vaga |
+| Lembrete | Envio de confirmação com modelo aprovado, na véspera e no dia | Resposta de "não posso ir" ou pedido de remarcação | Decidir o que fazer com a vaga |
 | Lista de encaixe | Registrar nome, telefone e faixa de dia e horário; oferecer a vaga que a equipe liberou | Pedido de tipo de consulta ou de urgência | Confirmar a vaga com o paciente e marcar na agenda |
 
 A última coluna é a que mais importa. É nela que a equipe continua dona da decisão. Como a lista de encaixe funciona na prática, veja [lista de encaixe na clínica](/blog/lista-de-encaixe-na-clinica).
@@ -54,7 +54,7 @@ Ela segue a diretriz da clínica, não a própria interpretação. Três regras 
 2. Não opina sobre sintoma, caso clínico, resultado de exame ou indicação de procedimento.
 3. Não mostra horário que a agenda não tem e não informa valor que a clínica não autorizou por escrito.
 
-Dado de saúde é dado pessoal sensível (LGPD, art. 5º, II). Por isso a mensagem automática não leva diagnóstico, procedimento que o paciente faz nem resultado de exame. Qual base legal a clínica usa para tratar esse dado é decisão da clínica, com o jurídico dela.
+Dado de saúde é dado pessoal sensível (LGPD, art. 5º, II). Por isso a mensagem automática não leva diagnóstico, procedimento que o paciente faz nem resultado de exame.
 
 Publicidade e conduta do profissional seguem as regras do conselho de classe. Confira as regras do seu conselho antes de liberar qualquer resposta que fale de procedimento.
 
@@ -77,14 +77,14 @@ Modelo de planilha:
 
 ## Quanto custa responder a mesma pergunta todo dia?
 
-A conta abaixo usa números inventados, rotulados como exemplo. Troque pelos da sua clínica.
+A conta abaixo usa números de exemplo. Troque pelos da sua clínica.
 
 - 40 mensagens por dia com perguntas repetidas (exemplo).
 - 2 minutos por mensagem, somando leitura, resposta e volta ao que estava fazendo (exemplo).
 - 22 dias úteis por mês (exemplo).
 - 40 × 2 = 80 minutos por dia. 80 × 22 = 1.760 minutos, ou 29,3 horas por mês. É mais de 3 dias de trabalho de uma pessoa com expediente de 8 horas (exemplo).
 
-Meça o número da sua clínica: conte as perguntas repetidas por uma semana e multiplique pelo tempo que a equipe gasta de fato. Esse tempo sai da mesma fila que atende o WhatsApp, e é por isso que a primeira resposta atrasa. Para a regra de quanto demora essa resposta, veja [Em quanto tempo a clínica deve responder no WhatsApp?](/blog/tempo-de-resposta-no-whatsapp-da-clinica).
+Meça o número da sua clínica: conte as perguntas repetidas por uma semana e multiplique pelo tempo que a equipe gasta de fato. Esse tempo sai da mesma fila que atende o WhatsApp. Para a regra de quanto demora essa resposta, veja [Em quanto tempo a clínica deve responder no WhatsApp?](/blog/tempo-de-resposta-no-whatsapp-da-clinica).
 
 Para fazer a conta da falta com os seus números, use a [calculadora de faltas](https://www.inovasensor.com.br/#faltas).
 
@@ -92,7 +92,7 @@ Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 ho
 
 ## Quem fica com a equipe?
 
-Orçamento, queixa, dúvida clínica, exceção e a decisão sobre remarcação ficam com a equipe. Nesses casos, a IA avisa que a equipe vai responder e registra o pedido com nome, telefone e o motivo. Quem responde e decide é a equipe.
+Orçamento, queixa, dúvida clínica, exceção e a decisão sobre remarcação ficam com a equipe. Nesses casos, a IA avisa que a equipe vai responder e registra o pedido só com nome e telefone, sem motivo, queixa ou dado de saúde. Quem responde e decide é a equipe.
 
 Antes de contratar, confirme também como a sua clínica responde quando a IA não sabe. Esse caminho precisa estar na diretriz, não na memória de quem atende.
 
