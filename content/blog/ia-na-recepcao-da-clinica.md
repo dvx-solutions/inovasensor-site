@@ -42,9 +42,8 @@ A tabela separa cada tarefa em três colunas. A primeira coluna só vale se a di
 | WhatsApp (dúvidas gerais) | Endereço, estacionamento, documentos para o cadastro | Pergunta fora da lista aprovada | Queixa e reclamação |
 | Orçamento | Lembrar que existe orçamento enviado e perguntar se ficou dúvida | Pedido de condição comercial | Valor, condição e negociação |
 | Lembrete | Envio de confirmação com modelo aprovado, na véspera e no dia | Resposta de "não posso ir" ou pedido de remarcação | Decidir o que fazer com a vaga |
-| Lista de encaixe | Nada na lista; oferece só a vaga que a equipe já liberou | Pedido de tipo de consulta ou de urgência | Cadastro na lista, oferta da vaga e confirmação na agenda |
 
-A última coluna é a que mais importa. É nela que a equipe continua dona da decisão. Como a lista de encaixe funciona na prática, veja [lista de encaixe na clínica](/blog/lista-de-encaixe-na-clinica).
+A última coluna é a que mais importa. É nela que a equipe continua dona da decisão.
 
 ## Como a IA decide o que responder sozinha?
 
