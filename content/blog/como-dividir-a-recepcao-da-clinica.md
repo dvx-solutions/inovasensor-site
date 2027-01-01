@@ -20,7 +20,7 @@ fontes:
     url: "https://ics.uci.edu/~gmark/CHI2005.pdf"
   - titulo: "Novo Caged (Ministério do Trabalho e Emprego), salário de admissão de recepcionista de consultório médico ou dentário, dez/2025 a nov/2026. Elaboração: Quantis, 2026"
     url: "https://quantislabs.com.br/emprego/profissoes/recepcionista-de-consultorio-medico-ou-dentario-422110"
-  - titulo: "Meta. Service messages (janela de atendimento de 24 horas). WhatsApp Business Platform, documentação para desenvolvedores"
+  - titulo: "Meta. Service messages (janela de atendimento de 24 horas). WhatsApp Business Platform, documentação para desenvolvedores (acesso em 01/01/2027)"
     url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
   - titulo: "Brasil. Lei nº 13.709, de 14 de agosto de 2018 (LGPD), art. 5º, II. Planalto"
     url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
@@ -36,20 +36,20 @@ fontes:
 
 Dividir a recepção é dar a cada trabalho um dono em cada turno, escrito na escala. Não é separar o dia em metades nem revezar por hábito. Quatro trabalhos disputam a equipe: o balcão (quem está com o paciente na frente), o WhatsApp (primeira resposta e conversas novas), a agenda e a confirmação (véspera, dia, encaixe e remarcação) e os orçamentos em aberto.
 
-Balcão e WhatsApp são os que mais brigam. Num estudo com 24 trabalhadores de escritório, a média era de 11 minutos antes de trocar de tarefa ou ser interrompido, e 57,1% dos blocos de trabalho foram interrompidos (Mark, Gonzalez e Harris, 2005). Não é estudo de clínica. Ele mostra por que a mensagem que chega enquanto alguém atende o balcão costuma esperar.
+Balcão e WhatsApp são os que mais brigam. Num estudo com 24 trabalhadores de escritório, a média era de 11 minutos antes de trocar de tarefa ou ser interrompido, e 57,1% dos blocos de trabalho foram interrompidos (Mark, Gonzalez e Harris, 2005). Não é estudo de clínica. Ele sugere por que a mensagem que chega enquanto alguém atende o balcão pode esperar.
 
 ## O que custa quando todo mundo faz tudo?
 
 Uma recepção em que todos fazem tudo parece barata. O salário de admissão de recepcionista de consultório médico ou dentário foi, na mediana, de R$ 1.800 por mês entre dezembro de 2025 e novembro de 2026 (Novo Caged, Ministério do Trabalho e Emprego, na leitura da Quantis). Duas pessoas nessa faixa somam R$ 3.600 por mês, sem encargos. O custo que não aparece na folha está na conversa que ninguém respondeu.
 
-Exemplo, com números inventados para a conta. Troque cada um pelo da sua clínica:
+Exemplo, com números de ilustração para a conta. Troque cada um pelo da sua clínica:
 
 - 200 conversas novas por mês (exemplo).
 - 10% delas ficam sem resposta no mesmo dia, porque ninguém as tinha como suas (exemplo; meça o seu).
 - Sobram 20 conversas sem dona. Se 30% agendam (exemplo, sem fonte), são 6 pacientes.
 - Valor de exemplo de R$ 400 por paciente que agenda: 6 × R$ 400 = R$ 2.400 por mês.
 
-Nesse exemplo, R$ 2.400 em conversa sem dona fica perto de dois terços do que a clínica paga aos dois salários. A conta é ilustração. Ela mostra onde procurar o número: quantas conversas ficam sem dona por mês. Para fazer a mesma conta com a falta, veja [Quanto custa uma falta na clínica? Faça a conta](/blog/quanto-custa-uma-falta-na-clinica), e use a [calculadora de faltas](https://www.inovasensor.com.br/#faltas).
+Nesse exemplo, os R$ 2.400 equivalem a dois terços de dois salários de R$ 1.800 (mediana do Caged, não a da sua clínica). A conta é ilustração. Ela mostra onde procurar o número: quantas conversas ficam sem dona por mês. Para fazer a mesma conta com a falta, veja [Quanto custa uma falta na clínica? Faça a conta](/blog/quanto-custa-uma-falta-na-clinica), e use a [calculadora de faltas](https://www.inovasensor.com.br/#faltas).
 
 ## Qual quadro de papéis usar?
 
@@ -63,6 +63,12 @@ Cada linha tem uma pessoa por turno. Com duas pessoas, o balcão fica com uma e 
 | Orçamentos em aberto | Pessoa A, bloco fixo de 30 min por dia | Pessoa C, bloco fixo de 30 min por dia | Retomada de orçamento sem resposta, sem pressionar. |
 
 O bloco de orçamento tem horário fixo e não vai para o balcão quando o balcão enche. Se ele for cedido a cada pico, o orçamento parado nunca volta. Como retomar esse contato, veja [Orçamento odontológico parado: como retomar sem pressionar](/blog/como-retomar-orcamento-odontologico-parado).
+
+## Quem cobre o balcão ou o WhatsApp quando uma pessoa sai?
+
+Almoço, folga e falta mudam a divisão no meio do dia. Regra: quem sai passa o papel escrito para a pessoa que fica antes de sair, e a que fica cobre os dois papéis até a outra voltar. O paciente na frente tem prioridade sobre a mensagem. O que não cabe vai para a lista de abertas, com hora de retorno e dona.
+
+Exemplo com duas pessoas: a Pessoa A sai para almoço às 12h30 e volta às 13h30. Às 12h40 chega um paciente no balcão e há três conversas abertas no WhatsApp. A Pessoa B atende o paciente primeiro e depois escreve na lista as três conversas, cada uma com "retorno até 13h30" e dona B. Quando A volta, assume as abertas e confere a lista. Se a lista não for passada antes da saída, a conversa fica sem dona até alguém perceber.
 
 ## Quais regras de passagem de turno evitam conversa sem dona?
 
