@@ -28,7 +28,7 @@ fontes:
 
 **Em resumo**
 
-- Quando ninguém é dono de um canal, a conversa fica com quem passa por perto. No exemplo deste texto, isso custa R$ 2.400 por mês em pacientes que não agendam.
+- Quando ninguém é dono de um canal, a conversa fica com quem passa por perto. No exemplo deste texto, isso deixa de render R$ 2.400 por mês em agendamentos.
 - Divida por papel, com uma pessoa dona em cada turno: balcão, WhatsApp, agenda e confirmação, orçamentos.
 - Passe o turno com três listas escritas: conversas abertas, retornos combinados e orçamentos que esperam resposta.
 
@@ -36,11 +36,11 @@ fontes:
 
 Dividir a recepção é dar a cada trabalho um dono em cada turno, escrito na escala. Não é separar o dia em metades nem revezar por hábito. Quatro trabalhos disputam a equipe: o balcão (quem está com o paciente na frente), o WhatsApp (primeira resposta e conversas novas), a agenda e a confirmação (véspera, dia, encaixe e remarcação) e os orçamentos em aberto.
 
-Balcão e WhatsApp são os que mais brigam. Num estudo com 24 trabalhadores de escritório, a média era de 11 minutos antes de trocar de tarefa ou ser interrompido, e 57,1% dos blocos de trabalho foram interrompidos (Mark, Gonzalez e Harris, 2005). Não é estudo de clínica. Ele sugere por que a mensagem que chega enquanto alguém atende o balcão pode esperar.
+Balcão e WhatsApp costumam disputar o mesmo tempo. Quanto, meça na sua clínica. Num estudo com 24 trabalhadores de escritório, a média era de 11 minutos antes de trocar de tarefa ou ser interrompido, e 57,1% dos blocos de trabalho foram interrompidos (Mark, Gonzalez e Harris, 2005). Não é estudo de clínica. Ele sugere por que a mensagem que chega enquanto alguém atende o balcão pode esperar.
 
 ## O que custa quando todo mundo faz tudo?
 
-Uma recepção em que todos fazem tudo parece barata. O salário de admissão de recepcionista de consultório médico ou dentário foi, na mediana, de R$ 1.800 por mês entre dezembro de 2025 e novembro de 2026 (Novo Caged, Ministério do Trabalho e Emprego, na leitura da Quantis). Duas pessoas nessa faixa somam R$ 3.600 por mês, sem encargos. O custo que não aparece na folha está na conversa que ninguém respondeu.
+Uma recepção em que todos fazem tudo parece barata. O salário de admissão de recepcionista de consultório médico ou dentário foi, na mediana, de R$ 1.800 por mês entre dezembro de 2025 e novembro de 2026 (Novo Caged, Ministério do Trabalho e Emprego, na leitura da Quantis). Duas pessoas nessa faixa somam R$ 3.600 por mês, sem encargos (salário de admissão com jornada de 30 horas ou mais, segundo a Quantis). O custo que não aparece na folha está na conversa que ninguém respondeu.
 
 Exemplo, com números de ilustração para a conta. Troque cada um pelo da sua clínica:
 
