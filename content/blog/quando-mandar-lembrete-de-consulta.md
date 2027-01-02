@@ -54,7 +54,7 @@ Outros estudos dão o mesmo sentido, com desenho diferente:
 
 - Ulloa-Pérez et al. (2022), no Kaiser Permanente Washington, compararam um lembrete de texto 2 dias úteis antes com dois lembretes (2 e 3 dias antes). Nas consultas de atenção primária, o segundo lembrete reduziu a chance de falta em 7% (risco relativo 0,93). Nas de saúde mental, em 11%.
 - Junod Perron et al. (2013), em Genebra, mandaram um lembrete 24 horas antes, por texto ou por ligação. A taxa de faltas foi de 11,7% no texto e 10,2% na ligação (p = 0,07). Só o texto foi custo-efetivo no estudo.
-- Gurol-Urganci et al. (2013), na revisão Cochrane, somaram 8 ensaios com 6.615 participantes. Para o comparecimento com lembrete por mensagem, o risco relativo de 1,14 vem de 7 estudos com 5.841 participantes. A revisão pede que os próximos estudos relatem o conteúdo e o horário da mensagem.
+- Gurol-Urganci et al. (2013), na revisão Cochrane, somaram 8 ensaios com 6.615 participantes. Na comparação com nenhum lembrete, o risco relativo de 1,14 para o comparecimento vem de 7 estudos com 5.841 participantes. A revisão pede que os próximos estudos relatem o conteúdo e o horário da mensagem.
 
 ## Quanto custa uma falta, e quanto custa um lembrete a mais?
 
