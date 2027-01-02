@@ -5,12 +5,12 @@ categoria: agenda-e-faltas
 publicado: 2027-01-02
 atualizado: 2027-01-02
 palavraChave: "quando mandar o lembrete de consulta"
-resposta: "Mande dois lembretes: um 3 dias antes e outro 1 dia antes, com data, horário e local, pedindo resposta. Num estudo de 2018 com 54 mil pacientes, quem recebeu os dois faltou em 4,4%, contra 5,8% (só 3 dias) e 5,3% (só 1 dia). Consulta marcada com menos de 3 dias recebe só o de 1 dia."
+resposta: "Mande dois lembretes: um 3 dias antes e outro 1 dia antes, com data, horário e local, pedindo resposta. Num estudo de 2018 com 54.066 pacientes, quem recebeu os dois faltou em 4,4%, contra 5,8% (só 3 dias) e 5,3% (só 1 dia). Consulta com menos de 3 dias recebe só o de 1 dia (regra de operação, não testada)."
 faq:
   - p: "Quantos lembretes mandar antes da consulta?"
-    r: "Dois, com 3 dias e 1 dia antes, é o esquema com prova mais direta neste texto (estudo de 2018). Um esquema de três lembretes, no estudo de 2014, não mostrou diferença estatisticamente significativa na análise por intenção de tratar. Meça o efeito na sua clínica antes de aumentar o número."
+    r: "Dois, com 3 dias e 1 dia antes, é o esquema com prova mais direta neste texto (estudo de 2018). No estudo de 2014 (Arora et al.), o esquema de 7, 3 e 1 dia, contra nenhum lembrete de texto, não teve diferença significativa na análise por intenção de tratar (p = 0,100). Não há prova neste texto de que um terceiro lembrete reduza faltas em relação a dois. Meça o efeito na sua clínica antes de aumentar o número."
   - p: "Posso mandar o lembrete uma semana antes?"
-    r: "Um estudo de 2014 com pacientes de pronto-socorro usou 7, 3 e 1 dia antes. Na análise por intenção de tratar, a diferença não foi estatisticamente significativa (p = 0,100). Uma mensagem de 7 dias antes não tem prova neste texto."
+    r: "No estudo de 2014 com pacientes de pronto-socorro (Arora et al.), o esquema de 7, 3 e 1 dia, contra nenhum lembrete de texto, não teve diferença significativa na análise por intenção de tratar (p = 0,100). O estudo não isolou o lembrete de 7 dias. Uma mensagem de 7 dias antes não tem prova neste texto."
   - p: "O lembrete pode pedir que o paciente avise se não puder vir?"
     r: "Pode, e é o que faz a vaga voltar para a agenda. A resposta de aviso libera o horário para a lista de encaixe. Não use ameaça de cobrança nem de cancelamento automático na mensagem."
   - p: "A IA manda o lembrete sozinha?"
@@ -54,7 +54,7 @@ Outros estudos dão o mesmo sentido, com desenho diferente:
 
 - Ulloa-Pérez et al. (2022), no Kaiser Permanente Washington, compararam um lembrete de texto 2 dias úteis antes com dois lembretes (2 e 3 dias antes). Nas consultas de atenção primária, o segundo lembrete reduziu a chance de falta em 7% (risco relativo 0,93). Nas de saúde mental, em 11%.
 - Junod Perron et al. (2013), em Genebra, mandaram um lembrete 24 horas antes, por texto ou por ligação. A taxa de faltas foi de 11,7% no texto e 10,2% na ligação (p = 0,07). Só o texto foi custo-efetivo no estudo.
-- Gurol-Urganci et al. (2013), na revisão Cochrane, somaram 8 ensaios com 6.615 participantes. O comparecimento foi de 67,8% sem lembrete e 78,6% com lembrete por mensagem (risco relativo 1,14). Nenhum dos estudos dessa revisão testou o intervalo entre o lembrete e a consulta. A própria revisão pede que os próximos estudos relatem o conteúdo e o horário da mensagem.
+- Gurol-Urganci et al. (2013), na revisão Cochrane, somaram 8 ensaios com 6.615 participantes. Para o comparecimento com lembrete por mensagem, o risco relativo de 1,14 vem de 7 estudos com 5.841 participantes. A revisão pede que os próximos estudos relatem o conteúdo e o horário da mensagem.
 
 ## Quanto custa uma falta, e quanto custa um lembrete a mais?
 
@@ -84,7 +84,7 @@ Use esta cadência como ponto de partida. Ela segue o que os estudos testaram (3
 |---|---|---|
 | 3 dias antes | Consulta marcada com mais de 3 dias de antecedência | Confirmar (1) ou remarcar (2) |
 | 1 dia antes | Todos os agendados | Aviso se não puder vir |
-| Menos de 3 dias de antecedência | Consulta marcada em cima da hora | Só o lembrete de 1 dia antes, enviado logo após o agendamento |
+| Menos de 3 dias de antecedência (regra de operação, não testada) | Consulta marcada em cima da hora | Só o lembrete de 1 dia antes: mande no horário normal, ou logo no agendamento se a consulta for amanhã |
 
 Exemplo de texto para o lembrete de 3 dias, com variáveis entre chaves:
 
@@ -96,7 +96,7 @@ Exemplo de texto para o lembrete de 1 dia antes:
 
 Três regras para a cadência não virar incômodo:
 
-1. Não mande um terceiro lembrete sem medir antes. O que tem prova neste texto é o segundo lembrete em relação a um só. O esquema de três (7, 3 e 1 dia) do estudo de 2014 não mostrou diferença significativa na análise por intenção de tratar.
+1. Não mande um terceiro lembrete sem medir antes. O que tem prova neste texto é o segundo lembrete em relação a um só. No estudo de 2014 (Arora et al.), o esquema de 7, 3 e 1 dia, contra nenhum lembrete de texto, não teve diferença significativa na análise por intenção de tratar (p = 0,100). O estudo não isolou o lembrete de 7 dias.
 2. Quando o paciente responde que não vem, a vaga segue para a [lista de encaixe](/blog/lista-de-encaixe-na-clinica) no mesmo dia. Uma vaga parada por causa de uma resposta não lida é o pior dos dois casos.
 3. Nenhuma mensagem cobra, ameaça ou diz que o horário será cancelado se o paciente não responder. O [texto da confirmação](/blog/confirmacao-de-consulta-no-whatsapp) explica a regra da Meta para os modelos.
 
